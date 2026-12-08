@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/backcite-mark-dark.svg">
-  <img src="assets/backcite-mark.svg" width="56" alt="">
+  <img src="https://raw.githubusercontent.com/ezequiasaramburu/backcite/main/assets/backcite-mark.svg" width="56" alt="">
 </picture>
 
 # backcite
@@ -10,7 +10,7 @@
 Backcite turns a cited draft into one self-contained HTML file. Click a claim and
 see the exact passage, page or spreadsheet cell behind it.
 
-![A memo on the left with one claim highlighted; on the right, the spreadsheet cell it cites](assets/demo.png)
+![A memo on the left with one claim highlighted; on the right, the spreadsheet cell it cites](https://raw.githubusercontent.com/ezequiasaramburu/backcite/main/assets/demo.png)
 
 ## Why
 

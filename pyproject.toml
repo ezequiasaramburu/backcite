@@ -1,6 +1,6 @@
 [project]
 name = "backcite"
-version = "0.1.0"
+version = "0.1.1"
 description = "Drop-in provenance for factual claims: one click from any claim to the evidence behind it."
 readme = "README.md"
 requires-python = ">=3.13"
