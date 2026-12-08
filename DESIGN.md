@@ -194,7 +194,7 @@ Self-contained HTML (plus the machine-readable sidecar): **quotes + receipts + e
 
 ## Open
 
-Queued and parked work lives in ROADMAP.md; this list is questions still
+Queued and parked work lives in docs/backlog.md; this list is questions still
 awaiting a decision:
 
 - A drifted citation whose cited words now stand across two adjoining chunks
@@ -203,6 +203,6 @@ awaiting a decision:
   which is an artifact-format question, or the card learns to say so from the
   record alone.
 - Distribution: published to PyPI as `backcite` 0.1.0 (2026-12-08); still open:
-  registering backcite.dev, skill registration, deploying site/
+  registering backcite.dev, deploying site/
 - First external user (design-partner validation layer vs eval substrate vs
   open release feedback)

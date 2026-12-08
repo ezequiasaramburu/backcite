@@ -699,9 +699,8 @@ backcite skill install --all    # plus backfill and artifact-reading
 backcite skill install --project  # into this repo's .claude/skills/
 ```
 
-**Claude Cowork.** Once the plugin is listed in Anthropic's community
-directory, it installs from Cowork's built-in skills directory. Until then,
-zip a skill folder from `skills/` and upload it under Customize > Skills.
+**Claude Cowork.** Zip a skill folder from `skills/` and upload it under
+Customize > Skills.
 Inside a Cowork session the CLI itself runs per-command as
 `uvx backcite ...`, since installs do not persist between sessions.
 
