@@ -1,0 +1,64 @@
+[project]
+name = "backcite"
+version = "0.17.0"
+description = "Drop-in provenance for factual claims: one click from any claim to the evidence behind it."
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "MIT" }
+license-files = ["LICENSE"]
+# The kernel is pure: stdlib only. These are the runtime dependencies of the
+# layers above it — the CLI (typer), the built-in extractors (pdfplumber for
+# the PDF text layer, openpyxl for workbooks, python-docx and python-pptx for
+# Office documents), and the VLM extractor (openai + pdf2image; pdf2image
+# shells out to poppler, installed separately, behind a runtime capability
+# check). The vision model ships by default because it is the recommended PDF
+# path; consent to use it is the BACKCITE_VLM_API_KEY, never the install.
+# The registry needs nothing beyond the standard library's `sqlite3`.
+dependencies = [
+    "typer>=0.12",
+    "pdfplumber>=0.11",
+    "openpyxl>=3.1",
+    "python-docx>=1.1",
+    "python-pptx>=1.0",
+    "openai>=1.0",
+    "pdf2image>=1.17",
+]
+
+[project.optional-dependencies]
+# Kept as an empty compat alias: the vision deps moved into core in 0.4.0,
+# and `backcite[vlm]` is written in older docs and scripts.
+vlm = []
+# The entailment verifier (bind --check entail).
+entail = ["anthropic>=0.40"]
+# Legacy .xls workbooks, read by calamine (values only).
+xls = ["python-calamine>=0.3"]
+# LaTeX in an authored document, converted to MathML when the artifact is
+# rendered. Pure Python and dependency-free; without it math renders verbatim.
+math = ["latex2mathml>=3.77"]
+
+[project.scripts]
+backcite = "backcite.cli:main"
+
+[dependency-groups]
+# xlwt writes the legacy .xls fixtures the xls extractor's tests read.
+dev = ["pytest>=8.0", "reportlab>=4.0", "xlwt>=1.3"]
+
+[project.urls]
+Homepage = "https://backcite.dev"
+Documentation = "https://backcite.dev/docs.html"
+Repository = "https://github.com/ezequiasaramburu/backcite"
+Roadmap = "https://github.com/ezequiasaramburu/backcite/blob/main/ROADMAP.md"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/backcite"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"skills" = "backcite/skills"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

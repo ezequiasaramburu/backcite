@@ -1,0 +1,4 @@
+# Tests compare the exact text of these files.
+DESIGN.md
+spec/
+tests/golden/
