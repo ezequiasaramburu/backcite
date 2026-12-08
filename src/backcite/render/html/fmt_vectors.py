@@ -44,7 +44,16 @@ VECTORS: list[tuple[str, str | None, str]] = [
     ("0.0575", None, "0.0575"),
     ("24850000", None, "24,850,000"),
     ("hello", None, "hello"),
-    ("1234.5", None, "1,234"),  # exact tie in the fallback's tail branch
+    ("1.34", None, "1.34"),  # a ratio keeps its decimals
+    ("-1234.5", None, "-1,234.5"),
+    ("1.3333333333333333", None, "1.333333333"),  # ten digits, as General shows
+    ("0.30000000000000004", None, "0.3"),  # float noise is not a decimal
+    ("99.9999999999", None, "100"),  # rounds up to a whole number
+    ("24850000000.37", None, "24,850,000,000"),  # no digits left for decimals
+    ("12345678900.5", None, "12,345,678,900"),  # exact tie; its zeros stay
+    ("0.00004", None, "0.00004"),
+    ("1e-12", None, "1e-12"),  # too small to show: raw, never 0
+    ("nan", None, "nan"),
     ("1000000000000000", None, "1,000,000,000,000,000"),
     # "General" is filtered at ingest (extract/xlsx.py) and never stored;
     # were it to leak through, both sides agree on the (degenerate) result
@@ -54,7 +63,7 @@ VECTORS: list[tuple[str, str | None, str]] = [
     ("Debt Yield", "#,##0", "Debt Yield"),
     ("2026-03-18", "0.00", "2026-03-18"),
     # negative numbers, bare
-    ("-0.5", None, "-0.5000"),
+    ("-0.5", None, "-0.5"),
     ("-42", None, "-42"),
     # negative zero: Python's int() drops the sign, its decimal formats keep it
     ("-0", None, "0"),

@@ -12,20 +12,30 @@ Display only, everywhere: the record and every receipt keep the verbatim value.
 
 from __future__ import annotations
 
+import math
 import re
 
 
 def fmt_number(raw: str) -> str:
-    """Sheet values display formatted; the record keeps the verbatim value."""
+    """A value whose cell has no number format, shown as Excel's General shows it.
+
+    Every decimal the cell carries, to ten digits: a 1.34 ratio that displays as
+    1 is a receipt contradicting its claim. The record keeps the verbatim value.
+    """
     try:
         value = float(raw)
     except (TypeError, ValueError):
         return raw
+    if not math.isfinite(value):
+        return raw
     if value == int(value) and abs(value) < 1e15:
         return f"{int(value):,}"
-    if 0 < abs(value) < 1:
-        return f"{value:.4f}"
-    return f"{value:,.0f}"
+    decimals = max(0, 10 - len(str(int(abs(value)))))
+    text = f"{value:,.{decimals}f}"
+    if decimals:
+        text = text.rstrip("0").rstrip(".")
+    # too small for ten digits: the raw value, never a zero that is not one
+    return raw if text in ("0", "-0") else text
 
 
 def _is_number(raw: str) -> bool:

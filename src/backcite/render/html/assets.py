@@ -518,12 +518,14 @@ SCRIPT = """
   function fmt(raw) {
     if (raw === '' || raw == null) return '';
     var v = Number(raw);
-    if (isNaN(v)) return raw;
+    if (!isFinite(v)) return raw;
     /* v === 0 ? 0 : v — the integer branch mirrors Python's int(), which
        drops the sign of negative zero; the decimal branches keep it */
     if (v === Math.trunc(v) && Math.abs(v) < 1e15) return fixed(v === 0 ? 0 : v, 0, true);
-    if (Math.abs(v) < 1) return fixed(v, 4, false);
-    return fixed(v, 0, true);
+    var d = Math.max(0, 10 - BigInt(Math.trunc(Math.abs(v))).toString().length);
+    var text = fixed(v, d, true);
+    if (d) text = text.replace(/\\.?0+$/, '');
+    return text === '0' || text === '-0' ? raw : text;
   }
   /* the workbook's own number format, mirrored from the Python renderer
      (fmt_cell); tests/test_fmt_parity.py holds the two together */
