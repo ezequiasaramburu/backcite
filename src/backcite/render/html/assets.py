@@ -102,30 +102,6 @@ def _font_faces() -> str:
     )
 
 
-def _lines(marked: bool) -> str:
-    """One layer of the rail's ground, as a mask: a document's lines, or the
-    passages in it that are cited. Masks, so each takes its color from the theme."""
-    rows = (
-        ((0, 70), (80, 120), (210, 50), (270, 90)),
-        ((0, 110), (120, 60), (190, 130), (330, 40)),
-        ((0, 50), (60, 90), (160, 150), (320, 30)),
-        ((0, 130), (140, 70)),
-        (),
-        ((0, 90), (100, 40), (150, 120), (280, 80)),
-        ((0, 60), (70, 150), (230, 60), (300, 70)),
-        ((0, 100), (110, 80)),
-    )
-    cited = {(1, 2), (6, 1)}
-    rects = "".join(
-        f'<rect x="{x + 20}" y="{row * 24 + 8}" width="{width}" height="8" rx="2"/>'
-        for row, spans in enumerate(rows)
-        for index, (x, width) in enumerate(spans)
-        if ((row, index) in cited) == marked
-    )
-    svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="400" height="216">{rects}</svg>'
-    return f'url("data:image/svg+xml,{urllib.parse.quote(svg)}")'
-
-
 STYLESHEET = """
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -134,31 +110,31 @@ STYLESHEET = """
   --hover:rgba(40,40,40,.05); --active:#8BFA5F;
   --underline:rgba(40,40,40,.16);
   --hairline:#E2E5E3; --hairline-strong:#CBD0CD;
-  --notebook:#F7F8F7; --notebook-line:rgba(40,40,40,.05);
+  --notebook:#F7F8F7;
   --sel:#1F7244; --sel-soft:#EAF3EE;
   --excel-line:#DEE2E0; --excel-head:#F1F3F2;
   --alarm:#A63A2E;
   --serif:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif;
   --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
-  --rail-w:calc(50vw - 14px);
+  --rail-w:46vw;
 }
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--notebook);color:var(--ink);
   font-family:var(--serif);font-size:16px;line-height:1.6;
   font-synthesis:none;text-rendering:optimizeLegibility}
 .frame{display:grid;grid-template-columns:minmax(0,1fr) 28px var(--rail-w)}
-.pagecol{grid-column:1;min-width:0;max-width:44rem;width:100%;
-  padding:4rem 2.75rem 6rem;margin:0 auto}
+/* the document is a white sheet on the gray ground, and the only one */
+.pagecol{grid-column:1;min-width:0;max-width:46rem;width:calc(100% - 2.5rem);
+  padding:3.5rem 2.75rem 5rem;margin:2.5rem auto 4rem;background:var(--paper);
+  border:1px solid var(--hairline);border-radius:6px;
+  box-shadow:0 1px 3px rgba(40,40,40,.05),0 8px 24px rgba(40,40,40,.06)}
 .divider{grid-column:2;cursor:col-resize;touch-action:none}
 .divider::before{content:'';display:block;position:sticky;top:12.5vh;height:75vh;
   width:1px;margin:0 auto;background:var(--hairline-strong);transition:background .15s}
 .divider:hover::before,.divider.dragging::before{background:var(--ink);width:2px}
-.railcol{grid-column:3;min-width:0;position:relative;background:var(--notebook)}
-.railcol::before,.railcol::after{content:'';position:absolute;inset:0;pointer-events:none}
-.railcol::before{background:var(--notebook-line);-webkit-mask:__LINES__;mask:__LINES__}
-.railcol::after{opacity:.35;background:var(--active);-webkit-mask:__MARKS__;mask:__MARKS__}
-.rail{position:sticky;top:0;z-index:1;max-height:100vh;overflow-y:auto;
+.railcol{grid-column:3;min-width:0}
+.rail{position:sticky;top:0;max-height:100vh;overflow-y:auto;
   font-family:var(--sans);font-size:.84rem;line-height:1.55;
   padding:2.5rem 2.25rem}
 a{color:inherit}
@@ -173,7 +149,7 @@ a{color:inherit}
 .doc h2{font-family:var(--serif);font-size:1.2rem;font-weight:600;
   margin:2.3rem 0 .7rem}
 /* subordinate heads stay in the document's voice — they are the author's
-   structure, not the small uppercase labels the rail and end matter use, which
+   structure, not the small labels the rail and end matter use, which
    are furniture. h4 and below share one step and go muted, so nesting reads
    without inventing four sizes nobody asked for. Unstyled is the bug this
    replaces: the markdown renderer emits h1-h6 and only two had a rule, so a
@@ -220,8 +196,8 @@ p:has(>math[display=block]){overflow-x:auto}
 /* ---- rail resting ---- */
 .resting{background:var(--paper);border:1px solid var(--hairline);border-radius:3px;
   padding:1.2rem 1.35rem;box-shadow:0 1px 3px rgba(40,40,40,.05)}
-.resting h2{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
-  margin:0 0 .9rem;color:var(--faint);font-weight:600}
+.resting h2{font-size:.8rem;
+  margin:0 0 .9rem;color:var(--muted);font-weight:600}
 .resting ul{list-style:none;margin:0;padding:0}
 .resting li{margin:.75rem 0}
 .resting .doc{display:block;color:var(--ink);font-weight:600;font-size:.84rem}
@@ -308,8 +284,8 @@ a.origin:hover{color:var(--ink);text-decoration-color:var(--ink)}
   border-left:2px solid var(--hairline-strong);font-family:var(--serif);
   font-size:.9rem;line-height:1.55;color:var(--ink);overflow-y:auto}
 .quote p{margin:0 0 .5rem}.quote p:last-child{margin:0}
-.quote h1,.quote h2,.quote h3,.quote h4{font-family:var(--sans);font-size:.64rem;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+.quote h1,.quote h2,.quote h3,.quote h4{font-family:var(--sans);font-size:.8rem;
+  color:var(--muted);
   margin:.6rem 0 .3rem;font-weight:600}
 .quote ul,.quote ol{margin:.2rem 0 .5rem;padding-left:1.2rem}
 .quote strong{font-weight:600}
@@ -318,8 +294,8 @@ a.origin:hover{color:var(--ink);text-decoration-color:var(--ink)}
 /* drift: the two snippets, word-diffed */
 .drift{margin:.5rem 0 .7rem;font-size:.84rem}
 .drift-row{display:flex;gap:.6rem;margin:.3rem 0}
-.drift-row span{flex:0 0 3.6rem;font-family:var(--sans);font-size:.6rem;
-  color:var(--faint);text-transform:uppercase;letter-spacing:.08em;padding-top:.2rem}
+.drift-row span{flex:0 0 3.6rem;font-family:var(--sans);font-size:.72rem;
+  color:var(--muted);text-transform:capitalize;padding-top:.15rem}
 .drift-row p{margin:0;font-family:var(--serif);overflow-wrap:anywhere}
 .drift del{text-decoration:line-through;text-decoration-thickness:1px;
   color:var(--alarm);background:rgba(166,58,46,.08)}
@@ -341,8 +317,8 @@ a.origin:hover{color:var(--ink);text-decoration-color:var(--ink)}
 .pagetext,.rawtext{border:1px solid var(--hairline);
   border-radius:2px;padding:.7rem .85rem;background:var(--paper)}
 .pagetext{font-family:var(--serif);font-size:.86rem;line-height:1.55}
-.pagetext h1,.pagetext h2,.pagetext h3{font-family:var(--sans);font-size:.64rem;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+.pagetext h1,.pagetext h2,.pagetext h3{font-family:var(--sans);font-size:.8rem;
+  color:var(--muted);
   margin:.7rem 0 .35rem;font-weight:600}
 .pagetext h1:first-child,.pagetext h2:first-child{margin-top:0}
 .pagetext p{margin:0 0 .5rem}
@@ -394,24 +370,22 @@ th.citedcol{background:var(--sel-soft);color:var(--sel);font-weight:600}
 
 /* the record layer */
 .record{margin:.5rem 0 .1rem;font-size:.7rem}
-.record summary{cursor:pointer;color:var(--faint);letter-spacing:.1em;
-  text-transform:uppercase;font-size:.6rem;font-weight:600;list-style:none}
+.record summary{cursor:pointer;color:var(--muted);font-size:.72rem;
+  font-weight:600;list-style:none}
 .record summary::before{content:'\\25B8';margin-right:.35rem;font-size:.55rem}
 .record[open] summary::before{content:'\\25BE'}
 .record[open] summary{margin-bottom:.35rem}
 .rr{display:flex;gap:.55rem;margin:.22rem 0;color:var(--muted);overflow-wrap:anywhere}
-.rr span{flex:0 0 4.4rem;text-transform:uppercase;letter-spacing:.08em;font-size:.58rem;
-  padding-top:.1rem}
+.rr span{flex:0 0 4.4rem;text-transform:capitalize;font-size:.7rem}
 .rr code{font-family:var(--mono);font-size:.66rem;color:var(--ink)}
-.rr.verdict code{text-transform:uppercase;letter-spacing:.05em}
 .v-fail code{color:var(--alarm)} .v-partial code{color:#96690F}
 .v-skip code{color:var(--faint)}
 
 /* ---- end matter ---- */
 .endmatter{margin-top:4rem;border-top:1px solid var(--hairline);padding-top:1.6rem;
   font-family:var(--sans)}
-.endmatter h2{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--faint);font-weight:600;margin:0 0 1rem}
+.endmatter h2{font-size:.8rem;
+  color:var(--muted);font-weight:600;margin:0 0 1rem}
 .srclist{list-style:none;margin:0 0 2.2rem;padding:0;font-size:.8rem}
 .srclist li{margin:.55rem 0}
 .srclist .doc{font-weight:600}
@@ -458,9 +432,7 @@ th.citedcol{background:var(--sel-soft);color:var(--sel);font-weight:600}
 @media (max-width:1140px){
   .frame{display:block}
   .divider{display:none}
-  .pagecol{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
-  .railcol{background:none}
-  .railcol::before,.railcol::after{content:none}
+  .pagecol{margin:2rem auto}
   .rail{position:static;max-height:none;padding:0}
   .resting{display:none}
   /* the phone card is not resizable, so there is no drag for the evidence to
@@ -473,16 +445,22 @@ th.citedcol{background:var(--sel-soft);color:var(--sel);font-weight:600}
     to{opacity:1;transform:translate(-50%,0)}}
   .overlay{padding:.6rem}
 }
+/* a phone has no room for a sheet: the document is the page */
+@media (max-width:760px){
+  body{background:var(--paper)}
+  .pagecol{width:auto;margin:0;padding:2.5rem 1.25rem 4rem;border:0;box-shadow:none}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{
   .railcol,.divider,.overlay{display:none}
   .frame{display:block}
-  .pagecol{max-width:none;padding:0}
+  body{background:none}
+  .pagecol{max-width:none;width:auto;margin:0;padding:0;border:0;box-shadow:none}
   .note{break-inside:avoid}
   .claim{text-decoration:none}
 }
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-""".replace("__LINES__", _lines(False)).replace("__MARKS__", _lines(True))
+"""
 
 SCRIPT = """
 (function () {

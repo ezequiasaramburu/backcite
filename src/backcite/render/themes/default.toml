@@ -12,17 +12,16 @@ name = "default"
 
 # The colors, in the order the stylesheet declares them.
 [colors]
-paper = "#FFFFFF"               # cards, panes, sheet cells — the surfaces
+paper = "#FFFFFF"               # the document, cards, sheet cells
 ink = "#282828"                 # body text
 muted = "#676767"               # secondary text
 faint = "#9BA09D"               # labels, ordinals, small print
 hover = "rgba(40,40,40,.05)"    # a claim under the pointer
-active = "#8BFA5F"              # the open claim, and the marks in the rail's ground
+active = "#8BFA5F"              # the open claim
 underline = "rgba(40,40,40,.16)" # the quiet rule under every claim
 hairline = "#E2E5E3"            # borders
 hairline-strong = "#CBD0CD"     # the divider, the quote rule
-notebook = "#F7F8F7"            # the page ground and the evidence rail
-notebook-line = "rgba(40,40,40,.05)" # the lines in the rail's ground
+notebook = "#F7F8F7"            # the ground around them
 sel = "#1F7244"                 # the cited cell
 sel-soft = "#EAF3EE"            # its wash
 excel-line = "#DEE2E0"          # spreadsheet gridlines

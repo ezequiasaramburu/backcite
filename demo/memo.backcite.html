@@ -18,31 +18,30 @@ color-scheme:light;
 --hover:rgba(40,40,40,.05); --active:#8BFA5F;
 --underline:rgba(40,40,40,.16);
 --hairline:#E2E5E3; --hairline-strong:#CBD0CD;
---notebook:#F7F8F7; --notebook-line:rgba(40,40,40,.05);
+--notebook:#F7F8F7;
 --sel:#1F7244; --sel-soft:#EAF3EE;
 --excel-line:#DEE2E0; --excel-head:#F1F3F2;
 --alarm:#A63A2E;
 --serif:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif;
 --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif;
 --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
---rail-w:calc(50vw - 14px);
+--rail-w:46vw;
 }
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--notebook);color:var(--ink);
 font-family:var(--serif);font-size:16px;line-height:1.6;
 font-synthesis:none;text-rendering:optimizeLegibility}
 .frame{display:grid;grid-template-columns:minmax(0,1fr) 28px var(--rail-w)}
-.pagecol{grid-column:1;min-width:0;max-width:44rem;width:100%;
-padding:4rem 2.75rem 6rem;margin:0 auto}
+.pagecol{grid-column:1;min-width:0;max-width:46rem;width:calc(100% - 2.5rem);
+padding:3.5rem 2.75rem 5rem;margin:2.5rem auto 4rem;background:var(--paper);
+border:1px solid var(--hairline);border-radius:6px;
+box-shadow:0 1px 3px rgba(40,40,40,.05),0 8px 24px rgba(40,40,40,.06)}
 .divider{grid-column:2;cursor:col-resize;touch-action:none}
 .divider::before{content:'';display:block;position:sticky;top:12.5vh;height:75vh;
 width:1px;margin:0 auto;background:var(--hairline-strong);transition:background .15s}
 .divider:hover::before,.divider.dragging::before{background:var(--ink);width:2px}
-.railcol{grid-column:3;min-width:0;position:relative;background:var(--notebook)}
-.railcol::before,.railcol::after{content:'';position:absolute;inset:0;pointer-events:none}
-.railcol::before{background:var(--notebook-line);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22216%22%3E%3Crect%20x%3D%2220%22%20y%3D%228%22%20width%3D%2270%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22100%22%20y%3D%228%22%20width%3D%22120%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22230%22%20y%3D%228%22%20width%3D%2250%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22290%22%20y%3D%228%22%20width%3D%2290%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2232%22%20width%3D%22110%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22140%22%20y%3D%2232%22%20width%3D%2260%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22350%22%20y%3D%2232%22%20width%3D%2240%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2256%22%20width%3D%2250%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2256%22%20width%3D%2290%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22180%22%20y%3D%2256%22%20width%3D%22150%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22340%22%20y%3D%2256%22%20width%3D%2230%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2280%22%20width%3D%22130%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22160%22%20y%3D%2280%22%20width%3D%2270%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2220%22%20y%3D%22128%22%20width%3D%2290%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22128%22%20width%3D%2240%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22170%22%20y%3D%22128%22%20width%3D%22120%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22300%22%20y%3D%22128%22%20width%3D%2280%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2220%22%20y%3D%22152%22%20width%3D%2260%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22250%22%20y%3D%22152%22%20width%3D%2260%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22320%22%20y%3D%22152%22%20width%3D%2270%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2220%22%20y%3D%22176%22%20width%3D%22100%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22130%22%20y%3D%22176%22%20width%3D%2280%22%20height%3D%228%22%20rx%3D%222%22/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22216%22%3E%3Crect%20x%3D%2220%22%20y%3D%228%22%20width%3D%2270%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22100%22%20y%3D%228%22%20width%3D%22120%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22230%22%20y%3D%228%22%20width%3D%2250%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22290%22%20y%3D%228%22%20width%3D%2290%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2232%22%20width%3D%22110%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22140%22%20y%3D%2232%22%20width%3D%2260%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22350%22%20y%3D%2232%22%20width%3D%2240%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2256%22%20width%3D%2250%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2280%22%20y%3D%2256%22%20width%3D%2290%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22180%22%20y%3D%2256%22%20width%3D%22150%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22340%22%20y%3D%2256%22%20width%3D%2230%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2280%22%20width%3D%22130%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22160%22%20y%3D%2280%22%20width%3D%2270%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2220%22%20y%3D%22128%22%20width%3D%2290%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22128%22%20width%3D%2240%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22170%22%20y%3D%22128%22%20width%3D%22120%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22300%22%20y%3D%22128%22%20width%3D%2280%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2220%22%20y%3D%22152%22%20width%3D%2260%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22250%22%20y%3D%22152%22%20width%3D%2260%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22320%22%20y%3D%22152%22%20width%3D%2270%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2220%22%20y%3D%22176%22%20width%3D%22100%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%22130%22%20y%3D%22176%22%20width%3D%2280%22%20height%3D%228%22%20rx%3D%222%22/%3E%3C/svg%3E")}
-.railcol::after{opacity:.35;background:var(--active);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22216%22%3E%3Crect%20x%3D%22210%22%20y%3D%2232%22%20width%3D%22130%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2290%22%20y%3D%22152%22%20width%3D%22150%22%20height%3D%228%22%20rx%3D%222%22/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%22216%22%3E%3Crect%20x%3D%22210%22%20y%3D%2232%22%20width%3D%22130%22%20height%3D%228%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2290%22%20y%3D%22152%22%20width%3D%22150%22%20height%3D%228%22%20rx%3D%222%22/%3E%3C/svg%3E")}
-.rail{position:sticky;top:0;z-index:1;max-height:100vh;overflow-y:auto;
+.railcol{grid-column:3;min-width:0}
+.rail{position:sticky;top:0;max-height:100vh;overflow-y:auto;
 font-family:var(--sans);font-size:.84rem;line-height:1.55;
 padding:2.5rem 2.25rem}
 a{color:inherit}
@@ -90,8 +89,8 @@ margin-left:.14em}
 .claim.flagged .mark{color:var(--alarm)}
 .resting{background:var(--paper);border:1px solid var(--hairline);border-radius:3px;
 padding:1.2rem 1.35rem;box-shadow:0 1px 3px rgba(40,40,40,.05)}
-.resting h2{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
-margin:0 0 .9rem;color:var(--faint);font-weight:600}
+.resting h2{font-size:.8rem;
+margin:0 0 .9rem;color:var(--muted);font-weight:600}
 .resting ul{list-style:none;margin:0;padding:0}
 .resting li{margin:.75rem 0}
 .resting .doc{display:block;color:var(--ink);font-weight:600;font-size:.84rem}
@@ -149,16 +148,16 @@ a.origin:hover{color:var(--ink);text-decoration-color:var(--ink)}
 border-left:2px solid var(--hairline-strong);font-family:var(--serif);
 font-size:.9rem;line-height:1.55;color:var(--ink);overflow-y:auto}
 .quote p{margin:0 0 .5rem}.quote p:last-child{margin:0}
-.quote h1,.quote h2,.quote h3,.quote h4{font-family:var(--sans);font-size:.64rem;
-letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+.quote h1,.quote h2,.quote h3,.quote h4{font-family:var(--sans);font-size:.8rem;
+color:var(--muted);
 margin:.6rem 0 .3rem;font-weight:600}
 .quote ul,.quote ol{margin:.2rem 0 .5rem;padding-left:1.2rem}
 .quote strong{font-weight:600}
 .quote .bd-image{display:none}
 .drift{margin:.5rem 0 .7rem;font-size:.84rem}
 .drift-row{display:flex;gap:.6rem;margin:.3rem 0}
-.drift-row span{flex:0 0 3.6rem;font-family:var(--sans);font-size:.6rem;
-color:var(--faint);text-transform:uppercase;letter-spacing:.08em;padding-top:.2rem}
+.drift-row span{flex:0 0 3.6rem;font-family:var(--sans);font-size:.72rem;
+color:var(--muted);text-transform:capitalize;padding-top:.15rem}
 .drift-row p{margin:0;font-family:var(--serif);overflow-wrap:anywhere}
 .drift del{text-decoration:line-through;text-decoration-thickness:1px;
 color:var(--alarm);background:rgba(166,58,46,.08)}
@@ -178,8 +177,8 @@ border-bottom:1px solid transparent}
 .pagetext,.rawtext{border:1px solid var(--hairline);
 border-radius:2px;padding:.7rem .85rem;background:var(--paper)}
 .pagetext{font-family:var(--serif);font-size:.86rem;line-height:1.55}
-.pagetext h1,.pagetext h2,.pagetext h3{font-family:var(--sans);font-size:.64rem;
-letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+.pagetext h1,.pagetext h2,.pagetext h3{font-family:var(--sans);font-size:.8rem;
+color:var(--muted);
 margin:.7rem 0 .35rem;font-weight:600}
 .pagetext h1:first-child,.pagetext h2:first-child{margin-top:0}
 .pagetext p{margin:0 0 .5rem}
@@ -223,22 +222,20 @@ box-shadow:inset 0 0 0 2px var(--sel);font-weight:600}
 tr.citedrow th{background:var(--sel-soft);color:var(--sel);font-weight:600}
 th.citedcol{background:var(--sel-soft);color:var(--sel);font-weight:600}
 .record{margin:.5rem 0 .1rem;font-size:.7rem}
-.record summary{cursor:pointer;color:var(--faint);letter-spacing:.1em;
-text-transform:uppercase;font-size:.6rem;font-weight:600;list-style:none}
+.record summary{cursor:pointer;color:var(--muted);font-size:.72rem;
+font-weight:600;list-style:none}
 .record summary::before{content:'\25B8';margin-right:.35rem;font-size:.55rem}
 .record[open] summary::before{content:'\25BE'}
 .record[open] summary{margin-bottom:.35rem}
 .rr{display:flex;gap:.55rem;margin:.22rem 0;color:var(--muted);overflow-wrap:anywhere}
-.rr span{flex:0 0 4.4rem;text-transform:uppercase;letter-spacing:.08em;font-size:.58rem;
-padding-top:.1rem}
+.rr span{flex:0 0 4.4rem;text-transform:capitalize;font-size:.7rem}
 .rr code{font-family:var(--mono);font-size:.66rem;color:var(--ink)}
-.rr.verdict code{text-transform:uppercase;letter-spacing:.05em}
 .v-fail code{color:var(--alarm)} .v-partial code{color:#96690F}
 .v-skip code{color:var(--faint)}
 .endmatter{margin-top:4rem;border-top:1px solid var(--hairline);padding-top:1.6rem;
 font-family:var(--sans)}
-.endmatter h2{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
-color:var(--faint);font-weight:600;margin:0 0 1rem}
+.endmatter h2{font-size:.8rem;
+color:var(--muted);font-weight:600;margin:0 0 1rem}
 .srclist{list-style:none;margin:0 0 2.2rem;padding:0;font-size:.8rem}
 .srclist li{margin:.55rem 0}
 .srclist .doc{font-weight:600}
@@ -279,9 +276,7 @@ text-overflow:ellipsis;min-width:0}
 @media (max-width:1140px){
 .frame{display:block}
 .divider{display:none}
-.pagecol{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
-.railcol{background:none}
-.railcol::before,.railcol::after{content:none}
+.pagecol{margin:2rem auto}
 .rail{position:static;max-height:none;padding:0}
 .resting{display:none}
 .card{position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;z-index:80;
@@ -292,11 +287,16 @@ display:block}
 to{opacity:1;transform:translate(-50%,0)}}
 .overlay{padding:.6rem}
 }
+@media (max-width:760px){
+body{background:var(--paper)}
+.pagecol{width:auto;margin:0;padding:2.5rem 1.25rem 4rem;border:0;box-shadow:none}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{
 .railcol,.divider,.overlay{display:none}
 .frame{display:block}
-.pagecol{max-width:none;padding:0}
+body{background:none}
+.pagecol{max-width:none;width:auto;margin:0;padding:0;border:0;box-shadow:none}
 .note{break-inside:avoid}
 .claim{text-decoration:none}
 }
@@ -310,7 +310,7 @@ to{opacity:1;transform:translate(-50%,0)}}
 </header>
 <main class="doc">
 <h1>Bridgeview Commons — Investment Committee Memo</h1>
-<p>Prepared 2026-03-31. Bridgeview Commons is fictional and every figure below comes from the two documents in <code>demo/sources/</code> or from the public page cited for market context.</p>
+<p>Prepared 2026-03-31. Bridgeview Commons is a fictional property. The figures come from its income summary, the buyer's pricing model and one public web page on its location.</p>
 <h2>Recommendation</h2>
 <p>Proceed to full diligence. The asset supports the sponsor's basis, but the underwritten year-one NOI sits above trailing performance and the pending tax appeal is unreserved.</p>
 <h2>The asset</h2>
@@ -369,7 +369,7 @@ immediate<sup class="mark">16</sup></a>, and none of it is escrowed. The model's
 <li class="note" id="note-14"><a class="backref" href="#claim-14" title="Back to the claim">14</a><div><p class="src"><span class="doc">T12 Summary</span><span class="loc">Page 1</span></p><blockquote class="quote"><p>The property carries a single mortgage of record, an agency loan originated in 2019 with an outstanding principal balance of $14,720,000 and a maturity date of December 1, 2026. Annual debt service under that loan is $974,900, implying a trailing twelve month debt service coverage ratio of 1.47x on the net operating income above. The loan is assumable …</p></blockquote><details class="record"><summary>Record</summary><div class="rr"><span>token</span><code>bd:t12-summary:p1.c5:8ec4</code></div><div class="rr"><span>sha256</span><code>8ec4e460b29ca3bb9f650efc48679114c9fd6290836f879056eb6367e4e848d1</code></div><div class="rr verdict v-pass"><span>Figures</span><code class="vs">pass</code> The figure in this claim appears in this source.</div><div class="rr verdict v-pass"><span>Wording</span><code class="vs">pass</code> 7 of the claim&#x27;s 10 words appear in this source.</div></details></div></li>
 <li class="note" id="note-15"><a class="backref" href="#claim-15" title="Back to the claim">15</a><div><p class="src"><span class="doc">T12 Summary</span><span class="loc">Page 1</span></p><blockquote class="quote"><p>Real estate taxes of $412,300 represent 32.9% of total operating expenses and are the single largest line item. The 2025 reassessment raised the taxable value from $18.4 million to $24.1 million; the borrower filed an appeal in March 2025 which remains pending before the Franklin County Board of Revision. No relief has been assumed in this summary and no …</p></blockquote><details class="record"><summary>Record</summary><div class="rr"><span>token</span><code>bd:t12-summary:p1.c4:410d</code></div><div class="rr"><span>sha256</span><code>410d92322c55abed479c5d2031d0ba3c86a0951a3fa2a75b3ac292757f8a07ca</code></div><div class="rr verdict v-pass"><span>Figures</span><code class="vs">pass</code> All 2 figures in this claim appear in this source.</div><div class="rr verdict v-pass"><span>Wording</span><code class="vs">pass</code> 11 of the claim&#x27;s 11 words appear in this source.</div></details></div></li>
 <li class="note" id="note-16"><a class="backref" href="#claim-16" title="Back to the claim">16</a><div><p class="src"><span class="doc">T12 Summary</span><span class="loc">Page 3</span></p><blockquote class="quote"><p>Deferred maintenance identified in the March 2026 property condition assessment totalled $410,000 over five years, of which $148,000 was flagged as immediate. The immediate items are the two remaining original boilers in the D building, the fire panel in the A building, and ADA path-of-travel work at the leasing office. None of that scope is reflected in …</p></blockquote><details class="record"><summary>Record</summary><div class="rr"><span>token</span><code>bd:t12-summary:p3.c6:ad2f</code></div><div class="rr"><span>sha256</span><code>ad2ffe4f2412ef4d71263ecbd6b53b1bf1673d0efd51b11feb87a5debe299ccb</code></div><div class="rr verdict v-pass"><span>Figures</span><code class="vs">pass</code> All 3 figures in this claim appear in this source.</div><div class="rr verdict v-pass"><span>Wording</span><code class="vs">pass</code> 18 of the claim&#x27;s 18 words appear in this source.</div></details></div></li>
-<li class="note" id="note-17"><a class="backref" href="#claim-17" title="Back to the claim">17</a><div><p class="alarm">This citation names nothing in the sources; the claim is untraced.</p><details class="record"><summary>Record</summary><div class="rr"><span>token</span><code>bd:t12-summary:p4.c1:1a2b</code></div></details></div></li>
+<li class="note" id="note-17"><a class="backref" href="#claim-17" title="Back to the claim">17</a><div><p class="alarm">This citation matches no source, so nothing backs up this claim.</p><details class="record"><summary>Record</summary><div class="rr"><span>token</span><code>bd:t12-summary:p4.c1:1a2b</code></div></details></div></li>
 </ol>
 <p class="colophon"><svg class="bd-mark" width="14" height="14" viewBox="0 0 24 24"><path fill="none" stroke="#676767" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg> Generated by Backcite</p>
 </section>
@@ -476,7 +476,7 @@ immediate<sup class="mark">16</sup></a>, and none of it is escrowed. The model's
 <p>Administrative and marketing expense of $54,600 covers advertising, leasing office costs, credit and background screening, and the property's share of a portfolio-level software subscription. Marketing spend rose in the third quarter of 2025 alongside the concession activity described on page two and has since returned to its prior run rate of roughly $2,800 per month.</p>
 <p>Deferred maintenance identified in the March 2026 property condition assessment totalled $410,000 over five years, of which $148,000 was flagged as immediate. The immediate items are the two remaining original boilers in the D building, the fire panel in the A building, and ADA path-of-travel work at the leasing office. None of that scope is reflected in the trailing twelve month figures and the borrower has not escrowed against it.</p>
 <p>Expense comparability against the two years prior is limited. The property changed management companies in April 2024, and the prior manager booked contract landscaping inside repairs and maintenance while the current manager books it in contract services. Restating the prior year on the current basis moves roughly $41,000 between the two lines and leaves total operating expenses unchanged; year over year movement in either line alone should not be read without that adjustment.</p></div></div></div><details class="record"><summary>Record</summary><div class="rr"><span>token</span><code>bd:t12-summary:p3.c6:ad2f</code></div><div class="rr"><span>sha256</span><code>ad2ffe4f2412ef4d71263ecbd6b53b1bf1673d0efd51b11feb87a5debe299ccb</code></div><div class="rr verdict v-pass"><span>Figures</span><code class="vs">pass</code> All 3 figures in this claim appear in this source.</div><div class="rr verdict v-pass"><span>Wording</span><code class="vs">pass</code> 18 of the claim&#x27;s 18 words appear in this source.</div></details></div></article>
-<article class="card" id="card-17" hidden><header><span class="cardno">Reference 17</span><button class="close" data-close aria-label="Close">&times;</button></header><div class="cite on" data-cite="0"><p class="alarm">This citation names nothing in the sources; the claim is untraced.</p><details class="record"><summary>Record</summary><div class="rr"><span>token</span><code>bd:t12-summary:p4.c1:1a2b</code></div></details></div></article>
+<article class="card" id="card-17" hidden><header><span class="cardno">Reference 17</span><button class="close" data-close aria-label="Close">&times;</button></header><div class="cite on" data-cite="0"><p class="alarm">This citation matches no source, so nothing backs up this claim.</p><details class="record"><summary>Record</summary><div class="rr"><span>token</span><code>bd:t12-summary:p4.c1:1a2b</code></div></details></div></article>
 </div>
 </aside>
 </div>

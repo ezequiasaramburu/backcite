@@ -76,13 +76,13 @@ subsection in the body face would look like a mistake rather than a choice.
 the document body is `display:none`.
 
 Deliberately not the rail's, the endmatter's or the quote's headings: those
-small uppercase labels are furniture, and a theme that restyled them would be
+small labels are furniture, and a theme that restyled them would be
 changing the artifact's structure rather than its look.
 """
 
 COLOR_VARS = (
     "paper", "ink", "muted", "faint", "hover", "active", "underline",
-    "hairline", "hairline-strong", "notebook", "notebook-line",
+    "hairline", "hairline-strong", "notebook",
     "sel", "sel-soft", "excel-line", "excel-head", "alarm",
 )
 """Every color the stylesheet reads from a custom property, in `:root` order.

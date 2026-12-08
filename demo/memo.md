@@ -1,8 +1,8 @@
 # Bridgeview Commons — Investment Committee Memo
 
-Prepared 2026-03-31. Bridgeview Commons is fictional and every figure below comes
-from the two documents in `demo/sources/` or from the public page cited for
-market context.
+Prepared 2026-03-31. Bridgeview Commons is a fictional property. The figures come
+from its income summary, the buyer's pricing model and one public web page on
+its location.
 
 ## Recommendation
 

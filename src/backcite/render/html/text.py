@@ -32,7 +32,7 @@ _STATUS_RANK = {
 
 _STATUS_SENTENCE = {
     CitationStatus.UNRESOLVED: (
-        "This citation names nothing in the sources; the claim is untraced."
+        "This citation matches no source, so nothing backs up this claim."
     ),
     CitationStatus.NOT_SHOWN: "The source exists, but the writer was never shown it.",
     CitationStatus.DRIFTED: "The source has changed since this was written.",

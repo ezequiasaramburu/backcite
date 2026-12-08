@@ -699,10 +699,10 @@ backcite render memo.md --to html
 memo.backcite.html
 ```
 
-[`memo.backcite.html`](memo.backcite.html) is one file, 688 KB — most of it the
+[`memo.backcite.html`](memo.backcite.html) is one file, 682 KB — most of it the
 embedded page images, 117 KB of it the fonts — with no external request: no
 stylesheet, no script that executes. `bind --lean` skips the images and takes it
-to 290 KB, at the cost of the cited page being shown. Open it
+to 285 KB, at the cost of the cited page being shown. Open it
 from `file://` with the network off. Hover or focus a claim to reveal its
 receipt: the verbatim snippet, the source slug and locator, the token, the full
 snippet hash, and a badge per verdict. A claim citing a fetched page carries one
