@@ -21,6 +21,11 @@ excel-line = "#E4DED0"
 excel-head = "#F1EBDD"
 alarm = "#9B3524"
 
+[fonts]
+serif = "'Iowan Old Style','Iowan Old Style BT',Palatino,'Palatino Linotype',Georgia,serif"
+sans = "ui-sans-serif,system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif"
+mono = "ui-monospace,'SF Mono',Menlo,Consolas,monospace"
+
 [headings]
 family = "serif"
 case = "small-caps"

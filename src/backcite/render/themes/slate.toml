@@ -24,6 +24,8 @@ alarm = "#B03A2B"
 
 [fonts]
 serif = "ui-sans-serif,system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif"
+sans = "ui-sans-serif,system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif"
+mono = "ui-monospace,'SF Mono',Menlo,Consolas,monospace"
 
 [headings]
 family = "sans"

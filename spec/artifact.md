@@ -259,8 +259,8 @@ means, and each is testable:
 
 1. **One file, no network.** No external request of any kind: no stylesheet,
    font, script source, remote image or fetch to any origin. Every style is
-   inline; every image is a `data:` URI. The constraint is enforced, not
-   promised: a `Content-Security-Policy` meta tag with `default-src 'none'`
+   inline; every image, and every font a producer embeds, is a `data:` URI. The
+   constraint is enforced, not promised: a `Content-Security-Policy` meta tag with `default-src 'none'`
    makes the browser refuse any request the file might try. The file renders
    identically from `file://` with the network down. Mathematics, where a
    producer renders it, MUST be static markup for the same reason: MathML

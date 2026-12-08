@@ -15,7 +15,10 @@ byte-deterministic across runs.
 
 from __future__ import annotations
 
+import base64
+import functools
 import urllib.parse
+from pathlib import Path
 
 
 def _minify(source: str) -> str:
@@ -73,26 +76,76 @@ def _favicon() -> str:
     return "data:image/svg+xml," + urllib.parse.quote(svg)
 
 
+FONTS = Path(__file__).parent / "fonts"
+
+
+@functools.cache
+def _font_faces() -> str:
+    """The artifact's typefaces as `data:` URIs: the file still fetches nothing.
+
+    Latin subsets, and only the faces the stylesheet uses. The italic is real
+    because `font-synthesis:none` would otherwise drop the author's emphasis.
+    Any other script falls through to the system fonts in the stack.
+    """
+    faces = (
+        ("IBM Plex Sans", 400, "normal", "ibm-plex-sans-latin-400-normal"),
+        ("IBM Plex Sans", 400, "italic", "ibm-plex-sans-latin-400-italic"),
+        ("IBM Plex Sans", 600, "normal", "ibm-plex-sans-latin-600-normal"),
+        ("IBM Plex Mono", 400, "normal", "ibm-plex-mono-latin-400-normal"),
+    )
+    return "\n".join(
+        f"@font-face{{font-family:'{family}';font-weight:{weight};font-style:{style};"
+        "src:url(data:font/woff2;base64,"
+        f"{base64.b64encode((FONTS / f'{name}.woff2').read_bytes()).decode('ascii')})"
+        " format('woff2')}"
+        for family, weight, style, name in faces
+    )
+
+
+def _lines(marked: bool) -> str:
+    """One layer of the rail's ground, as a mask: a document's lines, or the
+    passages in it that are cited. Masks, so each takes its color from the theme."""
+    rows = (
+        ((0, 70), (80, 120), (210, 50), (270, 90)),
+        ((0, 110), (120, 60), (190, 130), (330, 40)),
+        ((0, 50), (60, 90), (160, 150), (320, 30)),
+        ((0, 130), (140, 70)),
+        (),
+        ((0, 90), (100, 40), (150, 120), (280, 80)),
+        ((0, 60), (70, 150), (230, 60), (300, 70)),
+        ((0, 100), (110, 80)),
+    )
+    cited = {(1, 2), (6, 1)}
+    rects = "".join(
+        f'<rect x="{x + 20}" y="{row * 24 + 8}" width="{width}" height="8" rx="2"/>'
+        for row, spans in enumerate(rows)
+        for index, (x, width) in enumerate(spans)
+        if ((row, index) in cited) == marked
+    )
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="400" height="216">{rects}</svg>'
+    return f'url("data:image/svg+xml,{urllib.parse.quote(svg)}")'
+
+
 STYLESHEET = """
 *,*::before,*::after{box-sizing:border-box}
 :root{
   color-scheme:light;
   --paper:#FFFFFF; --ink:#282828; --muted:#676767; --faint:#A3A19A;
-  --hover:rgba(40,40,40,.05); --active:rgba(40,40,40,.09);
+  --hover:rgba(40,40,40,.05); --active:#8BFA5F;
   --underline:rgba(40,40,40,.16);
   --hairline:#E8E5DD; --hairline-strong:#D6D2C6;
   --notebook:#FBFAF6; --notebook-line:rgba(40,40,40,.05);
   --sel:#1F7244; --sel-soft:#EAF3EE;
   --excel-line:#E3E2DC; --excel-head:#F4F3EE;
   --alarm:#A63A2E;
-  --serif:'Iowan Old Style','Iowan Old Style BT',Palatino,'Palatino Linotype',Georgia,serif;
-  --sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif;
-  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --serif:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
   --rail-w:calc(50vw - 14px);
 }
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--notebook);color:var(--ink);
-  font-family:var(--serif);font-size:17px;line-height:1.6;
+  font-family:var(--serif);font-size:16px;line-height:1.6;
   font-synthesis:none;text-rendering:optimizeLegibility}
 .frame{display:grid;grid-template-columns:minmax(0,1fr) 28px var(--rail-w)}
 .pagecol{grid-column:1;min-width:0;max-width:44rem;width:100%;
@@ -101,12 +154,11 @@ body{margin:0;background:var(--notebook);color:var(--ink);
 .divider::before{content:'';display:block;position:sticky;top:12.5vh;height:75vh;
   width:1px;margin:0 auto;background:var(--hairline-strong);transition:background .15s}
 .divider:hover::before,.divider.dragging::before{background:var(--ink);width:2px}
-.railcol{grid-column:3;min-width:0;
-  background:
-    repeating-linear-gradient(0deg,var(--notebook-line) 0 1px,transparent 1px 18px),
-    repeating-linear-gradient(90deg,var(--notebook-line) 0 1px,transparent 1px 18px),
-    var(--notebook)}
-.rail{position:sticky;top:0;max-height:100vh;overflow-y:auto;
+.railcol{grid-column:3;min-width:0;position:relative;background:var(--notebook)}
+.railcol::before,.railcol::after{content:'';position:absolute;inset:0;pointer-events:none}
+.railcol::before{background:var(--notebook-line);-webkit-mask:__LINES__;mask:__LINES__}
+.railcol::after{opacity:.35;background:var(--active);-webkit-mask:__MARKS__;mask:__MARKS__}
+.rail{position:sticky;top:0;z-index:1;max-height:100vh;overflow-y:auto;
   font-family:var(--sans);font-size:.84rem;line-height:1.55;
   padding:2.5rem 2.25rem}
 a{color:inherit}
@@ -125,9 +177,8 @@ a{color:inherit}
    are furniture. h4 and below share one step and go muted, so nesting reads
    without inventing four sizes nobody asked for. Unstyled is the bug this
    replaces: the markdown renderer emits h1-h6 and only two had a rule, so a
-   memo with `### ` fell to the browser's bold-Times default mid-page. The sizes
-   bracket the body rather than continuing down from h2 — body is 17px and a rem
-   is 16, so a plain 1rem heading lands *under* the text it heads. */
+   memo with `### ` fell to the browser's bold-Times default mid-page. No size
+   goes under the body's 1rem, so a heading is never smaller than its text. */
 .doc h3{font-family:var(--serif);font-size:1.08rem;font-weight:600;
   margin:1.7rem 0 .5rem}
 .doc h4,.doc h5,.doc h6{font-family:var(--serif);font-size:1rem;font-weight:600;
@@ -154,6 +205,8 @@ a{color:inherit}
 .claim:hover{background:var(--hover);text-decoration-color:var(--ink)}
 .claim.active{background:var(--active);text-decoration-color:var(--ink)}
 .claim.flagged{text-decoration-style:wavy;text-decoration-color:var(--alarm)}
+/* a failed citation never wears the marker: green would read as a pass */
+.claim.flagged.active{background:var(--hairline)}
 math{font-size:1.02em}
 math[display=block]{display:block;width:fit-content;max-width:100%;margin:.9rem auto}
 p:has(>math[display=block]){overflow-x:auto}
@@ -328,7 +381,7 @@ a.origin:hover{color:var(--ink);text-decoration-color:var(--ink)}
   border-bottom:1px solid var(--excel-line);border-right:1px solid var(--excel-line);
   white-space:nowrap;max-width:14rem;overflow:hidden;text-overflow:ellipsis;
   background:var(--paper);text-align:left}
-.grid td.num,.sheettable td.num{text-align:right}
+.grid td.num,.sheettable td.num{text-align:right;font-family:var(--mono)}
 .grid td.cited,.sheettable td.cited{background:var(--sel-soft);
   box-shadow:inset 0 0 0 2px var(--sel);font-weight:600}
 /* both sheet views scroll under their own headers — the card's window since
@@ -407,6 +460,7 @@ th.citedcol{background:var(--sel-soft);color:var(--sel);font-weight:600}
   .divider{display:none}
   .pagecol{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
   .railcol{background:none}
+  .railcol::before,.railcol::after{content:none}
   .rail{position:static;max-height:none;padding:0}
   .resting{display:none}
   /* the phone card is not resizable, so there is no drag for the evidence to
@@ -428,7 +482,7 @@ th.citedcol{background:var(--sel-soft);color:var(--sel);font-weight:600}
   .claim{text-decoration:none}
 }
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-"""
+""".replace("__LINES__", _lines(False)).replace("__MARKS__", _lines(True))
 
 SCRIPT = """
 (function () {

@@ -1,5 +1,5 @@
 # The built-in look, written out: white paper on a warm notebook ground,
-# an old-style serif for the document and a system sans for the furniture.
+# IBM Plex throughout, and a highlighter green on the open claim.
 #
 # This file is also the reference sample and the audit — every value here is
 # the stylesheet's own, and tests/test_theme.py fails if the two drift. Copy it
@@ -17,12 +17,12 @@ ink = "#282828"                 # body text
 muted = "#676767"               # secondary text
 faint = "#A3A19A"               # labels, ordinals, small print
 hover = "rgba(40,40,40,.05)"    # a claim under the pointer
-active = "rgba(40,40,40,.09)"   # the open claim
+active = "#8BFA5F"              # the open claim, and the marks in the rail's ground
 underline = "rgba(40,40,40,.16)" # the quiet rule under every claim
 hairline = "#E8E5DD"            # borders
 hairline-strong = "#D6D2C6"     # the divider, the quote rule
 notebook = "#FBFAF6"            # the page ground and the evidence rail
-notebook-line = "rgba(40,40,40,.05)" # the rail's grid
+notebook-line = "rgba(40,40,40,.05)" # the lines in the rail's ground
 sel = "#1F7244"                 # the cited cell
 sel-soft = "#EAF3EE"            # its wash
 excel-line = "#E3E2DC"          # spreadsheet gridlines
@@ -31,9 +31,9 @@ alarm = "#A63A2E"               # a citation that did not resolve
 
 # Three roles, not three classifications: body text, UI text, code.
 [fonts]
-serif = "'Iowan Old Style','Iowan Old Style BT',Palatino,'Palatino Linotype',Georgia,serif"
-sans = "ui-sans-serif,system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif"
-mono = "ui-monospace,'SF Mono',Menlo,Consolas,monospace"
+serif = "'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif"
+sans = "'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif"
+mono = "'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace"
 
 # The document's title and section heads. `family` takes serif|sans|mono or a
 # stack of its own; `case` takes none|uppercase|lowercase|small-caps.

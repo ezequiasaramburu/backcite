@@ -33,6 +33,8 @@ from backcite.render import html, sidecar
 from backcite.render.html.text import worst_status
 from backcite.render.placement import locate
 
+from css_util import by_selector
+
 ISLAND_RE = re.compile(
     r'<script type="application/json" id="backcite-artifact">\n(?P<payload>.*?)\n</script>',
     re.DOTALL,
@@ -287,7 +289,7 @@ def test_a_claim_absent_from_the_document_is_kept_in_the_notes(backfill: BindRep
 
 @pytest.mark.parametrize(
     "needle",
-    ["http://", "https://", "@import", "url(", "srcset", "<iframe", "fetch(", "XMLHttpRequest"],
+    ["http://", "https://", "@import", "srcset", "<iframe", "fetch(", "XMLHttpRequest"],
 )
 def test_the_artifact_reaches_for_nothing(demo_doc: str, demo: BindReport, needle: str) -> None:
     assert needle not in html.render(demo_doc, demo)
@@ -300,6 +302,19 @@ def test_every_src_is_data_or_deferred(demo_doc: str, demo: BindReport) -> None:
         assert match.group(1) == "" or match.group(1).startswith("data:")
     for match in re.finditer(r'<link[^>]*href="([^"]*)"', page):
         assert match.group(1).startswith("data:")
+
+
+def test_every_css_url_is_inline_data(demo_doc: str, demo: BindReport) -> None:
+    """The embedded fonts and the rail's ground are the only `url()`s there are."""
+    targets = re.findall(r"url\(\s*[\"']?([^)\"']{0,5})", html.render(demo_doc, demo), re.I)
+    assert targets and set(targets) == {"data:"}
+
+
+def test_a_flagged_claim_never_wears_the_marker() -> None:
+    """The open claim is highlighter green, which on a failed one reads as a pass."""
+    sheet = by_selector(html.STYLESHEET)
+    assert sheet[".claim.active"]["background"] == "var(--active)"
+    assert sheet[".claim.flagged.active"]["background"] != "var(--active)"
 
 
 def test_no_network_is_enforced_by_csp(demo_doc: str, demo: BindReport) -> None:

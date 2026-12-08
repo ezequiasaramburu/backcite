@@ -17,7 +17,7 @@ from .. import markdown
 from ..math import Math
 from ..placement import locate
 from ..theme import Theme
-from .assets import MARK_PATH, SCRIPT_MIN, STYLESHEET_MIN, _favicon
+from .assets import MARK_PATH, SCRIPT_MIN, STYLESHEET_MIN, _favicon, _font_faces
 from .components import _card, _math_note, _note, _page_store_html, _sources_index
 from .text import _esc, split_subtitle, worst_status
 
@@ -91,10 +91,11 @@ def render(
     subtitle_html = f'\n<p class="subtitle">{_esc(subtitle)}</p>' if subtitle else ""
 
     overrides = theme.css() if theme is not None else ""
+    css = f"{_font_faces()}\n{STYLESHEET_MIN}"
     return PAGE.format(
         title=_esc(heading),
         favicon=_favicon(),
-        css=f"{STYLESHEET_MIN}\n{overrides}" if overrides else STYLESHEET_MIN,
+        css=f"{css}\n{overrides}" if overrides else css,
         js=SCRIPT_MIN,
         subtitle=subtitle_html,
         body=body,
@@ -155,7 +156,7 @@ PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:;">
 <meta name="generator" content="{format}">
 <link rel="icon" href="{favicon}">
 <title>{title}</title>
