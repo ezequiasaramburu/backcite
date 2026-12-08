@@ -1,6 +1,6 @@
 {
   "name": "backcite",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Every claim, one click from its source. Any cited document, in one shareable HTML file.",
   "author": { "name": "Ezequias" },
   "homepage": "https://backcite.dev",
