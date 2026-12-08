@@ -5,7 +5,7 @@
 
 # backcite
 
-**Every number, one click from its source.**
+**Every claim, one click from its source.**
 
 Backcite turns a cited draft into one self-contained HTML file. Click a claim and
 see the exact passage, page or spreadsheet cell behind it.
