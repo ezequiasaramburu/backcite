@@ -47,38 +47,6 @@ paragraph says to read the note before re-reading anything.
 
 **Size.** One day.
 
-### 2. The skills preview a withdrawal by running `forget` without `--yes` and counting on it to refuse
-
-**Intent.** `forget` now names the drafts a withdrawal would break (2026-11-04),
-and both skills tell the agent to see that list by running `backcite forget
-<slug>` without `--yes`, "where no terminal can answer", so the command exits
-1 and withdraws nothing. That preview depends on `cli._interactive` finding no
-TTY on stdin. An agent harness that runs commands under a pty (tmux,
-`script`, several IDE terminals) gets the confirmation prompt instead, and
-either hangs or, if something answers it, withdraws the source. Where it does
-work, the preview exits 1, which an agent reasonably reads as failure. A
-preview that only works by failing is not a preview.
-
-**Shape.** `--dry-run` on `cli.forget`, the word `ingest` already uses for
-"say what would happen, write nothing". It resolves the slug through
-`_document_named` (an unknown slug still exits 1 with the existing message),
-prints `_forget_citing_lines` and then `would forget <described>` with the
-re-ingest line, never prompts, never calls `registry.forget`, and exits 0. An
-already-withdrawn document prints today's `already withdrawn` lines at exit 0.
-`--dry-run --yes` is a usage error naming both flags, since one says "do not"
-and the other "do". Both `SKILL.md` files, `docs/guide.md`'s `forget` section,
-`site/docs.html` and `site/llms-full.txt` switch the preview to `--dry-run` and drop
-the "run it without `--yes`" instruction. The non-TTY refusal stays as it is.
-
-**Acceptance.** With `cli._interactive` monkeypatched to return True, `forget
-notes --dry-run` prints the citing lines and `would forget`, shows no prompt
-(the runner's input is empty and the command still exits 0), and `ls` still
-lists `notes`. `forget nope --dry-run` exits 1 naming the slugs that exist.
-`forget notes --dry-run --yes` exits 1 and withdraws nothing. The existing
-`tests/test_citing_drafts.py` forget tests pass unchanged.
-
-**Size.** One day.
-
 ## An easier first hour
 
 ### 3. `ingest --dry-run` says a PDF would go to the vision model and not how many pages that is

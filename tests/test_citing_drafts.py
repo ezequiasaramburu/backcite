@@ -435,6 +435,49 @@ def test_the_prompt_comes_after_the_drafts_and_its_question_has_not_moved(
     assert "notes" in invoke("ls").stdout
 
 
+def test_forget_dry_run_names_the_drafts_and_never_asks(
+    project: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Under a pty too, where the run without `--yes` would stop at a prompt."""
+    two_memos(project)
+    monkeypatch.setattr(cli, "_interactive", lambda: True)
+
+    result = invoke("forget", "notes", "--dry-run")
+
+    assert result.exit_code == 0, result.output
+    assert result.stdout == (
+        "as last bound, 1 draft cites notes, and forgetting it turns these citations "
+        "`unresolved`:\n"
+        "  memos/q3.md  1 citation\n"
+        "would forget notes (notes.md, text, 1 page)\n"
+        "[Re-ingest it to bring it back: backcite ingest notes.md]\n"
+    )
+    assert "notes" in invoke("ls").stdout
+
+
+def test_forget_dry_run_refuses_an_unknown_slug_and_yes(project: Path) -> None:
+    two_memos(project)
+    unknown = invoke("forget", "nope", "--dry-run")
+    assert unknown.exit_code == 1
+    assert "notes" in unknown.stderr
+
+    both = invoke("forget", "notes", "--dry-run", "--yes")
+    assert both.exit_code == 1
+    assert "--dry-run" in both.stderr and "--yes" in both.stderr
+    assert "notes" in invoke("ls").stdout
+
+
+def test_forget_dry_run_on_a_withdrawn_source_says_so(project: Path) -> None:
+    two_memos(project)
+    assert invoke("forget", "notes", "--yes").exit_code == 0
+
+    again = invoke("forget", "notes", "--dry-run")
+
+    assert again.exit_code == 0
+    assert "was already withdrawn" in again.stdout
+    assert "would forget" not in again.stdout
+
+
 def test_forgetting_twice_names_no_drafts_the_second_time(project: Path) -> None:
     two_memos(project)
     assert invoke("forget", "notes", "--yes").exit_code == 0

@@ -561,6 +561,17 @@ record that cannot be read is counted on the line rather than stopping the
 withdrawal. With no terminal and no `--yes`, the same lines print, the command
 exits 1 naming the flag, and nothing is withdrawn.
 
+To see those drafts without withdrawing anything, pass `--dry-run`. It never
+asks, from a terminal or not, and exits 0:
+
+```console
+$ backcite forget notes --dry-run
+as last bound, 1 draft cites notes, and forgetting it turns these citations `unresolved`:
+  memos/q3.md  3 citations
+would forget notes (notes.md, text, 1 page)
+[Re-ingest it to bring it back: backcite ingest notes.md]
+```
+
 This **withdraws** rather than deletes, and the difference is the whole point.
 Nothing is removed — the document, its generations, its anchors and its
 receipts all stay — so a token already written into somebody's draft or artifact

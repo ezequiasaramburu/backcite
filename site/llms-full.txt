@@ -150,9 +150,9 @@ backcite forget <slug> --yes               # a source ingest should not have
                                             # user before running it. Names
                                             # each draft citing it, as last
                                             # bound, and how many citations
-                                            # turn unresolved; with no terminal
-                                            # and no --yes it prints those names
-                                            # and withdraws nothing.
+                                            # turn unresolved; --dry-run prints
+                                            # those names and withdraws nothing,
+                                            # so run that first.
 backcite ls --withdrawn                    # what was withdrawn, when, and the
                                             # ingest that brings each back
 backcite session start --id s-<name>       # do this. Without it every run in

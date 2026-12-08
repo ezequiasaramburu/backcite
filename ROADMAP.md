@@ -12,11 +12,9 @@ It changes this list more than anything else.
 **No silent failures**
 
 - Say so when a draft is checked against a different reading session than before.
-- Give `forget` a real preview, so nothing is withdrawn by accident.
 
 **An easier first hour**
 
-- Put the docs and the live demo online.
 - Show how many pages a PDF has before a paid vision model reads it.
 - Keep the web address of a page you saved by hand.
 

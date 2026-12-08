@@ -319,7 +319,9 @@ backcite ingest <sources...> [--extractor auto] [--slug S] [--config k=v] [--dry
                                     # --slug names a new document only; on one already
                                     # ingested the line says `--slug not applied`
                                     # --json: backcite/ingest-v1 on stdout, below
-backcite forget <slug> [--yes]      # withdraw a source, naming the drafts citing it; citations keep resolving
+backcite forget <slug> [--yes] [--dry-run]
+                                    # withdraw a source, naming the drafts citing it; citations keep resolving
+                                    # --dry-run: name them and stop, never asking; not with --yes
 backcite ls [--withdrawn]          # --withdrawn: what forget took out, its date,
                                     # and the ingest that brings it back
 backcite ls | backcite read ...   # gate, above

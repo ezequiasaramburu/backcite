@@ -587,12 +587,13 @@ artifact.</p>
 <p><b class="lead">Withdrawn sources.</b> A withdrawn source is not on offer, so it is not listed, and a registry with nothing withdrawn prints exactly what it always did; <code>ls --withdrawn</code> lists those instead, each row closing with <code>withdrawn from the registry on &lt;date&gt;</code> and the <code>backcite ingest &lt;path&gt;</code> that brings it back. A registry whose every source was withdrawn says how many rather than calling itself empty.</p>
 </details>
 <details class="item" id="cmd-forget">
-<summary><code>forget &lt;slug&gt; [--yes]</code><span>Withdraw a source</span></summary>
+<summary><code>forget &lt;slug&gt; [--yes] [--dry-run]</code><span>Withdraw a source</span></summary>
 <p>Withdraw a source ingest should not have taken — a scratch copy, a duplicate under two names.</p>
 <p><b class="lead">Nothing is deleted.</b> It <em>withdraws</em> rather than deletes: the document, its generations, its anchors and its receipts all stay, so a token already written into a draft or an artifact still shows its receipt under <code>show</code> and still names its source in a report.</p>
 <p><b class="lead">What changes</b> is that the registry stops offering it — out of <code>ls</code>, the document list, the table of contents, page reads and <code>search</code> — and <code>bind</code> reports its citations <code>unresolved</code> saying the source was withdrawn and when, rather than passing them silently. A deletion would strand those citations with nothing to say about them.</p>
 <p><b class="lead">Undo.</b> Ingesting the source again brings it back as the same document under the same slug; <code>ls --withdrawn</code> lists what was withdrawn, when, and the ingest that undoes each.</p>
 <p><b class="lead">Confirmation.</b> Before withdrawing it names each draft whose record cites the source, as last bound, and how many citations each would turn <code>unresolved</code>; five are named and the rest counted, and with no citing draft it prints nothing extra. Asks before withdrawing; <code>--yes</code> is the whole of the confirmation where nothing can answer, and without it such a caller gets those names and the flag, with nothing withdrawn.</p>
+<p><b class="lead">Preview.</b> <code>--dry-run</code> names the same drafts, withdraws nothing, never asks and exits 0.</p>
 </details>
 <details class="item" id="cmd-snapshot-pages">
 <summary><code>snapshot-pages &lt;slug&gt;</code><span>Add page images to a PDF already ingested</span></summary>

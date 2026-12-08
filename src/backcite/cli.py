@@ -1605,6 +1605,14 @@ def forget(
     yes: Annotated[
         bool, typer.Option("--yes", "-y", help="Confirm without being asked.")
     ] = False,
+    dry_run: Annotated[
+        bool,
+        typer.Option(
+            "--dry-run",
+            help="Name the drafts citing the source, then stop. Withdraws nothing "
+            "and never asks.",
+        ),
+    ] = False,
 ) -> None:
     """Withdraw a source: out of `read`, `search` and `ls`, citations intact.
 
@@ -1632,8 +1640,15 @@ def forget(
     Asks before withdrawing. Where nothing can answer — a script, an agent, a
     pipe — pass `--yes`, which is the whole of the confirmation. Without it, such
     a caller gets those names and this flag, and nothing is withdrawn.
+    `--dry-run` is the preview: the same names at exit 0, with no prompt even
+    from a terminal.
     """
     with opened_registry() as registry:
+        if dry_run and yes:
+            raise UsageError(
+                "--dry-run withdraws nothing and --yes confirms a withdrawal; "
+                "pass one of them"
+            )
         document = _document_named(registry, slug)
         pages = registry.pages(slug)
         # Single-spaced rather than the gate headline's aligned two, because
@@ -1652,6 +1667,10 @@ def forget(
             return
         for line in _forget_citing_lines(slug, *citing_drafts(registry, {slug})):
             typer.echo(line)
+        if dry_run:
+            typer.echo(f"would forget {described}")
+            typer.echo(f"[{back}]")
+            return
         if not yes:
             _confirm(described)
         registry.forget(slug)
