@@ -66,7 +66,7 @@ the rendered artifact all name the URL, the artifact saying it is a saved copy.
 The same fixture without `--origin` ingests exactly as today. `--origin` on a
 PDF, on two sources, or with an `ftp://` value exits 1 naming why. Tokens minted
 from the fixture are identical with and without `--origin`, diffed. SPEC
-§ CLI, `spec/registry.md` for the meta key, README's web-page section,
+§ CLI, `spec/registry.md` for the meta key, `docs/guide.md`'s web-page section,
 `site/llms.txt` and the writing skill's sandbox paragraph follow. DESIGN row.
 
 **Size.** Two to three days.
@@ -191,7 +191,7 @@ fixture reads `would extract with pdf-text, N pages` with no key present and
 pages → N model calls`; the key's value appears nowhere in either output. A
 Markdown source, a workbook and a URL print exactly today's lines. A corrupt
 PDF fixture is a `!` line whose reason equals the ingest's for the same file.
-README's dry-run paragraph, `site/llms.txt`, `site/docs.html`'s `ingest` row
+`docs/guide.md`'s dry-run paragraph, `site/llms.txt`, `site/docs.html`'s `ingest` row
 and the walkthrough's prose after its dry-run block (whose source is HTML, so
 its captured output does not move) say the count is on the line. DESIGN row
 amending 2026-10-19.
@@ -232,7 +232,7 @@ session, move the file to `b/notes.md` and ingest again: the line says
 finds the file without `--file`. Tokens minted from `b/notes.md` after the move
 equal those minted from `a/notes.md` before it. A re-ingest from the stored
 path, and the demo's re-ingest of its unchanged sources, print byte for byte
-what they print today. README's "Forgetting a source" paragraph says the hint
+what they print today. `docs/guide.md`'s "Forgetting a source" paragraph says the hint
 names where the file was last seen. DESIGN row.
 
 **Size.** One day.
@@ -443,7 +443,7 @@ That draft binds `bound 0 claim(s), 0 citation(s)` at exit 0, writes a record
 that judged nothing, and renders an artifact whose claims are plain links. The
 hook that gates on exit 2 passes it. Nothing in the output connects "0 claims"
 to the cause, and a memo with a mix of both forms reports a lower count that
-looks plausible. Found running the README's `forget` example during the
+looks plausible. Found running the guide's `forget` example during the
 2026-11-06 maintenance pass.
 
 **Shape.** Add `kernel.claims.bare_token_links(text) -> list[BareLink]` beside
@@ -498,7 +498,7 @@ as `ingest` does (2026-11-03), so the report is byte-identical. Top level:
 span case; null for `gone`), `places` as every place `relocate` found, uncut,
 each a list of tokens, and `applied` (bool). Exit codes do not move, and a run
 that cannot start prints nothing on stdout. `--apply --json` reports what was
-written in the same keys. Update README, `site/llms.txt`, `site/docs.html` and
+written in the same keys. Update `docs/guide.md`, `site/llms.txt`, `site/docs.html` and
 `skills/backcite/SKILL.md`.
 
 **Acceptance.** A test project (reusing `tests/test_locate.py`'s fixtures)
@@ -564,7 +564,7 @@ prints `_forget_citing_lines` and then `would forget <described>` with the
 re-ingest line, never prompts, never calls `registry.forget`, and exits 0. An
 already-withdrawn document prints today's `already withdrawn` lines at exit 0.
 `--dry-run --yes` is a usage error naming both flags, since one says "do not"
-and the other "do". Both `SKILL.md` files, the README's `forget` section,
+and the other "do". Both `SKILL.md` files, `docs/guide.md`'s `forget` section,
 `site/docs.html` and `site/llms.txt` switch the preview to `--dry-run` and drop
 the "run it without `--yes`" instruction. The non-TTY refusal stays as it is.
 
@@ -657,10 +657,10 @@ the objection rather than rediscovering it.
   ingest at full fidelity. Needs a client abstraction the vlm module
   currently doesn't have; the documented workaround (ingest locally, the
   registry travels with the folder) covers it meanwhile.
-- **Distribution** — first PyPI release will be 0.1.0; the repo ships
+- **Distribution** — published on PyPI (0.1.0, 2026-12-08); the repo ships
   `.claude-plugin/plugin.json` and `marketplace.json`, so it installs as a
   Claude Code plugin and self-hosts its marketplace, and the AGENTS.md
-  snippet is published in the README and site docs. The community-directory
+  snippet is published in the guide and site docs. The community-directory
   submission went in 2026-07-29 and is awaiting review — approval is what
   surfaces the skills in Cowork's directory.
 
