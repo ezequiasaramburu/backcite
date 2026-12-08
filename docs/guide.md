@@ -608,7 +608,7 @@ uv add backcite            # as a dependency
 pip install backcite       # or plain pip
 ```
 
-Python 3.13+. The vision extractor ships by default, and it is the
+Python 3.12+. The vision extractor ships by default, and it is the
 recommended path for real PDFs (glossy layouts, info boxes, scans): a vision
 model reads each page and its clean representation becomes the receipt.
 Installing it is not consent to use it. `--extractor auto` prefers it only on

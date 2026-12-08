@@ -10,6 +10,8 @@
 Backcite turns a cited draft into one self-contained HTML file. Click a claim and
 see the exact passage, page or spreadsheet cell behind it.
 
+**[Open the live demo](https://ezequiasaramburu.github.io/backcite/demo.html)** · [Docs](https://ezequiasaramburu.github.io/backcite/docs.html)
+
 ![A memo on the left with one claim highlighted; on the right, the spreadsheet cell it cites](https://raw.githubusercontent.com/ezequiasaramburu/backcite/main/assets/demo.png)
 
 ## Why
@@ -25,7 +27,7 @@ made-up citation, or one to something the agent never read, gets caught.
 uv tool install backcite    # or: pip install backcite
 ```
 
-Needs Python 3.13+.
+Needs Python 3.12+.
 
 ## Quickstart
 

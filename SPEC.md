@@ -1,6 +1,6 @@
 # Backcite — Contracts
 
-Status: v0 build spec, 2026-07-27. This is the builders' contract: types, grammar, DDL, CLI surface, module boundaries. Direction and rationale live in [DESIGN.md](DESIGN.md); do not re-litigate decisions recorded there. Python 3.13, uv, package `backcite`.
+Status: v0 build spec, 2026-07-27. This is the builders' contract: types, grammar, DDL, CLI surface, module boundaries. Direction and rationale live in [DESIGN.md](DESIGN.md); do not re-litigate decisions recorded there. Python 3.12, uv, package `backcite`.
 
 Design stance: this is a small codebase built as a base platform. A pure kernel with few concepts, one stateful object (the Registry), three extension protocols (Extractor, Verifier, Renderer), and a prose-specified format that outlives the implementation. When in doubt, keep the kernel smaller.
 
