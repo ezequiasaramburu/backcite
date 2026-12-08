@@ -67,7 +67,7 @@ The same fixture without `--origin` ingests exactly as today. `--origin` on a
 PDF, on two sources, or with an `ftp://` value exits 1 naming why. Tokens minted
 from the fixture are identical with and without `--origin`, diffed. SPEC
 § CLI, `spec/registry.md` for the meta key, `docs/guide.md`'s web-page section,
-`site/llms.txt` and the writing skill's sandbox paragraph follow. DESIGN row.
+`site/llms-full.txt` and the writing skill's sandbox paragraph follow. DESIGN row.
 
 **Size.** Two to three days.
 
@@ -191,7 +191,7 @@ fixture reads `would extract with pdf-text, N pages` with no key present and
 pages → N model calls`; the key's value appears nowhere in either output. A
 Markdown source, a workbook and a URL print exactly today's lines. A corrupt
 PDF fixture is a `!` line whose reason equals the ingest's for the same file.
-`docs/guide.md`'s dry-run paragraph, `site/llms.txt`, `site/docs.html`'s `ingest` row
+`docs/guide.md`'s dry-run paragraph, `site/llms-full.txt`, `site/docs.html`'s `ingest` row
 and the walkthrough's prose after its dry-run block (whose source is HTML, so
 its captured output does not move) say the count is on the line. DESIGN row
 amending 2026-10-19.
@@ -498,7 +498,7 @@ as `ingest` does (2026-11-03), so the report is byte-identical. Top level:
 span case; null for `gone`), `places` as every place `relocate` found, uncut,
 each a list of tokens, and `applied` (bool). Exit codes do not move, and a run
 that cannot start prints nothing on stdout. `--apply --json` reports what was
-written in the same keys. Update `docs/guide.md`, `site/llms.txt`, `site/docs.html` and
+written in the same keys. Update `docs/guide.md`, `site/llms-full.txt`, `site/docs.html` and
 `skills/backcite/SKILL.md`.
 
 **Acceptance.** A test project (reusing `tests/test_locate.py`'s fixtures)
@@ -565,7 +565,7 @@ re-ingest line, never prompts, never calls `registry.forget`, and exits 0. An
 already-withdrawn document prints today's `already withdrawn` lines at exit 0.
 `--dry-run --yes` is a usage error naming both flags, since one says "do not"
 and the other "do". Both `SKILL.md` files, `docs/guide.md`'s `forget` section,
-`site/docs.html` and `site/llms.txt` switch the preview to `--dry-run` and drop
+`site/docs.html` and `site/llms-full.txt` switch the preview to `--dry-run` and drop
 the "run it without `--yes`" instruction. The non-TTY refusal stays as it is.
 
 **Acceptance.** With `cli._interactive` monkeypatched to return True, `forget
