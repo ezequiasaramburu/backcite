@@ -115,3 +115,5 @@ and [checking](skills/backcite-artifact/SKILL.md) one you were sent.
   is built this way, the builders' contract, and what is next
 
 Early release (0.x): commands may still change. [MIT licensed](LICENSE).
+
+If backcite saves you time, you can [buy me a coffee](https://buymeacoffee.com/ezequias).
