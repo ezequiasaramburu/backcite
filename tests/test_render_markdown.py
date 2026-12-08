@@ -152,3 +152,10 @@ def test_inline_renders_a_claims_own_formatting() -> None:
     assert markdown.inline("**DSCR** of `1.42x`") == (
         "<strong>DSCR</strong> of <code>1.42x</code>"
     )
+
+
+def test_a_list_that_starts_indented_renders_and_ends() -> None:
+    """It used to consume nothing, and so loop forever."""
+    assert markdown.to_html("   1. one\n   2. two") == "<ol><li>one</li><li>two</li></ol>"
+    nested = markdown.to_html("  - one\n    - inner\n  - two")
+    assert nested.count("<ul>") == 2 and "two" in nested

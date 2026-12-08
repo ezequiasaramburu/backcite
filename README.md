@@ -37,24 +37,24 @@ Needs Python 3.12+.
 backcite skill install
 ```
 
-> Write me a screening memo from ./deal-docs, with citations.
+> Write me a brief on AI use in business from ./sources, with citations.
 
 **By hand.** The same loop, on a PDF from this repo's `demo/` folder:
 
 ```console
 $ backcite init
-$ backcite ingest sources/t12-summary.pdf
-t12-summary  t12-summary.pdf  pdf  3 pages  8865 chars
+$ backcite ingest sources/survey-methodology.pdf
+survey-methodology  survey-methodology.pdf  pdf  9 pages  22762 chars
 
-$ backcite search "net operating income"
-[bd:t12-summary:p1.c3:f10b]  t12-summary p1
-  Total operating expenses were $1,254,800, or $9,803 per unit per year. …
+$ backcite search "voluntary survey"
+[bd:survey-methodology:p3.c4:1711]  survey-methodology p3
+  Data Collection Type of Request The BTOS is a voluntary survey. …
 ```
 
 Cite by using the token as a link in `note.md`:
 
 ```markdown
-[Net operating income was $1,429,600](bd:t12-summary:p1.c3:f10b).
+[The survey is voluntary](bd:survey-methodology:p3.c4:1711).
 ```
 
 Then check every citation and build the file:
@@ -68,8 +68,7 @@ note.backcite.html
 ```
 
 Send `note.backcite.html` to anyone. It works offline, and the reader installs
-nothing. (Output above is shortened; the [walkthrough](demo/walkthrough.md) has
-all of it.)
+nothing. (Output above is shortened.)
 
 ## How it works
 
@@ -111,7 +110,6 @@ and [checking](skills/backcite-artifact/SKILL.md) one you were sent.
 ## Learn more
 
 - [Guide](docs/guide.md): every command in depth, changed sources, theming
-- [Walkthrough](demo/walkthrough.md): the demo from start to finish
 - [Specs](spec): the portable token, chunking, artifact and registry formats
 - [DESIGN.md](DESIGN.md), [SPEC.md](SPEC.md) and [ROADMAP.md](ROADMAP.md): why it
   is built this way, the builders' contract, and what is next

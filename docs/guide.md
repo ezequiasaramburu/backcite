@@ -16,8 +16,10 @@ here? Start with the [README](../README.md).
 
 ```bash
 uv tool install backcite
-cd demo
 ```
+
+The examples below come from a fictional property deal that is not in this repo:
+read them for the shape of the output. To run commands yourself, use `demo/`.
 
 **Ingest** the sources. Every anchor is minted here, chunks for PDF pages,
 cells for spreadsheet sheets. Formats: PDF, XLSX/XLSM, XLS, CSV/TSV, DOCX,
@@ -33,7 +35,7 @@ no bytes in it is a failure rather than a document with nothing to cite.
 
 ```console
 $ backcite init
-registry: /…/demo/.backcite
+registry: /…/deal/.backcite
 documents: 0
 … plus where settings live and what to do next
 
@@ -46,7 +48,7 @@ $ backcite ingest "https://en.wikipedia.org/w/index.php?title=Franklin_County,_O
 franklin-county  https://en.wikipedia.org/w/index.php?title=Franklin_County,_Ohio&oldid=1367935775  html  1 page  34141 chars
 ```
 
-The demo cites that page for market context. It is Wikipedia's _permanent
+The memo cites that page for market context. It is Wikipedia's _permanent
 link_ — `?oldid=` serves one revision's bytes forever — because a citation into
 a live article reports `drifted` the moment somebody edits it, and the quoted
 sentence would no longer be the sentence there.
@@ -368,10 +370,6 @@ in effect here: the built-in look
 commented starting point with every key and what it paints — and pointing it
 at a file of your own checks that file without rendering anything.
 
-The full version of this, with every command and every output:
-[`demo/walkthrough.md`](../demo/walkthrough.md). The artifact it produces is checked
-in at [`demo/memo.backcite.html`](../demo/memo.backcite.html).
-
 ## The design in five sentences
 
 Reading is a **gate**: source documents reach the writer only through `read` and
@@ -654,7 +652,7 @@ rather than scrape the columns.
 
 ```console
 $ backcite doctor
-registry      ready    /…/demo/.backcite, schema 1, 3 document(s)
+registry      ready    /…/deal/.backcite, schema 1, 3 document(s)
 page images   ready    poppler renders PDF pages for the artifact's cited-page view
 vision model  missing  Glossy or scanned PDFs extract better through a vision model: set BACKCITE_VLM_API_KEY in .backcite/env.
               costs    ingest: `auto` reads a PDF's text layer, so a scan comes back thin, and an image cannot be ingested at all. A PDF with a text layer, and every other format, is unaffected.

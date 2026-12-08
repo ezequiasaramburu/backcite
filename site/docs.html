@@ -313,8 +313,8 @@ nothing else.</p>
 <h2>Writing rules</h2>
 <p>Claims are markdown links whose href is the token, copied exactly from gate
 output; multiple citations are <code>;</code>-separated in one href:</p>
-<pre>[net operating income of $1,429,600](<span class="tok">bd:t12-summary:p1.c3:f10b</span>)
-[EGI of $2,684,400](<span class="tok">bd:t12:p1.c2:7f11;bd:model:rent-roll!B11:4b79</span>)</pre>
+<pre>[24.6% of businesses used AI](<span class="tok">bd:census-survey-data:response-estimates!E16:8a6f</span>)
+[19.8% in May](<span class="tok">bd:census-survey-data:response-estimates!T16:e837;bd:census-ai-story:p1.c26:324c</span>)</pre>
 <ul>
 <li><b>Bind the span, not the sentence.</b> The link text is the words the
 evidence supports.</li>
@@ -394,8 +394,7 @@ page, <code>pdf-text</code> reads the text layer for free.</p>
 ingested is reported as <code>--slug not applied</code> with the slug it keeps,
 and <code>forget</code> then a re-ingest brings the same slug back. The slug
 comes from the address alone, so the dry run settles it; a media type comes from the content type the server sends, so for a
-URL it stays the address's implication until the fetch. The
-<a href="demo.html">demo</a> cites a Wikipedia article this way.</p>
+URL it stays the address's implication until the fetch.</p>
 <p><b class="lead">Limits.</b> What this does not do, said plainly rather than worked around:
 JavaScript-rendered pages give you whatever the server returns to a plain GET,
 pages behind a login are out of reach, and the extractor is a parse rather than

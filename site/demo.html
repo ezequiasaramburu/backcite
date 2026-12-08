@@ -39,10 +39,10 @@ iframe{flex:1;width:100%;border:0;min-height:0;background:#F7F8F7}
   <a href="memo.backcite.html" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download this file</a>
   <a class="btn" href="index.html">Make your own</a>
 </header>
-<iframe src="memo.backcite.html" title="Bridgeview Commons, a memo made with backcite"></iframe>
+<iframe src="memo.backcite.html" title="How much does US business really use AI? A brief made with backcite"></iframe>
 <script>
 /* The site's pattern goes behind the evidence here only: the file itself has none.
-   Wikipedia refuses to open inside a frame, so source links get their own tab. */
+   Most sites refuse to open inside a frame, so outside links get their own tab. */
 document.querySelector('iframe').addEventListener('load', function () {
   var style = this.contentDocument.createElement('style');
   style.textContent = '.railcol{position:relative}.rail{z-index:1}' +
@@ -50,7 +50,7 @@ document.querySelector('iframe').addEventListener('load', function () {
     getComputedStyle(document.body, '::before').backgroundImage +
     ';-webkit-mask:linear-gradient(90deg,transparent,#000 60%);mask:linear-gradient(90deg,transparent,#000 60%)}';
   this.contentDocument.head.append(style);
-  this.contentDocument.querySelectorAll('a.origin').forEach(function (a) {
+  this.contentDocument.querySelectorAll('a[href^="http"]').forEach(function (a) {
     a.target = '_blank';
     a.rel = 'noopener';
   });

@@ -215,44 +215,41 @@ footer svg{vertical-align:-3px;margin-right:.3rem}
   </div>
   <div class="moment" role="group" aria-label="Live example: click a claim to see its source">
     <div class="doc">
-      <h2>Bridgeview Commons: Screening Memo</h2>
-      <p><span class="claim active" data-ev="ev1" role="button" tabindex="0">The
-      property tax appeal is still pending, and nothing is reserved in case it
-      fails<sup>1</sup></span>. The asset sits in Franklin County, where
-      <span class="claim" data-ev="ev2" role="button" tabindex="0">Columbus is
-      both the county seat and the state capital<sup>2</sup></span>. The model
-      carries <span class="claim" data-ev="ev3" role="button" tabindex="0">a
-      purchase price of $24.85&nbsp;million<sup>3</sup></span>.</p>
+      <h2>How much does US business really use AI?</h2>
+      <p><span class="claim active" data-ev="ev1" role="button" tabindex="0">From
+      December to May, AI use grew at firms with 20 or more employees, but not
+      significantly at smaller ones<sup>1</sup></span>. <span class="claim" data-ev="ev2" role="button"
+      tabindex="0">The survey is voluntary<sup>2</sup></span>, so read it with
+      care. In the latest round, <span class="claim" data-ev="ev3" role="button"
+      tabindex="0">24.6% of businesses had used AI<sup>3</sup></span>.</p>
     </div>
     <div class="evidence" aria-live="polite">
       <div class="evcard on" id="ev1">
-        <p class="src">T12 Summary</p>
-        <p class="loc">PDF · page 1</p>
-        <blockquote>…the borrower filed an appeal in March 2025 which remains
-        pending before the Franklin County Board of Revision. No relief has been
-        assumed in this summary and no reserve has been established against an
-        adverse outcome.</blockquote>
-        <p class="loc">token <code>bd:t12-summary:p1.c4:410d</code></p>
+        <p class="src">US Census Bureau</p>
+        <p class="loc">Web page · census.gov · fetched 2026-12-08</p>
+        <blockquote>Between December 2025 and May 2026, AI use increased among
+        firms with at least 20 employees but didn’t change significantly among
+        firms with fewer than 20 employees.…</blockquote>
+        <p class="loc">token <code>bd:census-ai-story:p1.c24:07b5</code></p>
       </div>
       <div class="evcard" id="ev2">
-        <p class="src">Franklin County, Ohio</p>
-        <p class="loc">Web page · en.wikipedia.org · fetched 2026-08-17</p>
-        <blockquote>…Most of its land area is taken up by its county seat,
-        Columbus,[4] the state capital and most populous city in Ohio.…</blockquote>
-        <p class="loc">token <code>bd:franklin-county:p1.c11:0d4d</code></p>
+        <p class="src">Survey Methodology</p>
+        <p class="loc">PDF · page 3</p>
+        <blockquote>The BTOS is a voluntary survey.</blockquote>
+        <p class="loc">token <code>bd:survey-methodology:p3.c4:1711</code></p>
       </div>
       <div class="evcard" id="ev3">
-        <p class="src">Underwriting Model</p>
-        <p class="loc">Spreadsheet · Assumptions, B10</p>
+        <p class="src">Census Survey Data</p>
+        <p class="loc">Spreadsheet · Response Estimates, E16</p>
         <table class="minigrid">
-          <thead><tr><th></th><th>A</th><th class="hl">B</th></tr></thead>
+          <thead><tr><th></th><th>D</th><th class="hl">E</th></tr></thead>
           <tbody>
-            <tr><th>9</th><td class="lbl">Replacement reserve</td><td>$250</td></tr>
-            <tr><th class="rowhl">10</th><td class="lbl">Purchase price</td><td class="cited">$24,850,000</td></tr>
-            <tr><th>11</th><td class="lbl">Loan amount</td><td>$16,152,500</td></tr>
+            <tr><th class="rowhl">16</th><td class="lbl">Yes</td><td class="cited">24.6%</td></tr>
+            <tr><th>17</th><td class="lbl">No</td><td>61.5%</td></tr>
+            <tr><th>18</th><td class="lbl">Do not know</td><td>14.0%</td></tr>
           </tbody>
         </table>
-        <p class="loc">token <code>bd:underwriting-model:assumptions!B10:964a</code></p>
+        <p class="loc">token <code>bd:census-survey-data:response-estimates!E16:8a6f</code></p>
       </div>
     </div>
   </div>
@@ -286,7 +283,7 @@ footer svg{vertical-align:-3px;margin-right:.3rem}
     </li>
     <li>
       <h3>Ask for cited work</h3>
-      <div class="prompt">"Write me a screening memo from ./deal-docs, with
+      <div class="prompt">"Write me a brief on AI use in business from ./sources, with
       citations."</div>
       <p style="margin-top:.6rem">The agent ingests the folder, reads through
       the gate, writes with a token on every claim, and hands you the
@@ -309,7 +306,7 @@ footer svg{vertical-align:-3px;margin-right:.3rem}
       (a vision model reads glossy layouts and scans, so the receipts are
       clean), spreadsheets cell by cell. Every paragraph and every cell gets a
       stable, content-addressed citation token.</p>
-      <pre><span class="dim">$</span> backcite ingest deal-docs/*</pre>
+      <pre><span class="dim">$</span> backcite ingest sources/*</pre>
     </li>
     <li>
       <h3>Your agent reads through a gate, and cites as it writes</h3>
@@ -317,7 +314,7 @@ footer svg{vertical-align:-3px;margin-right:.3rem}
       token on everything it shows and records what was shown. So the agent
       can only cite things it actually read. A made-up citation isn't possible,
       and a citation to something it never opened gets caught at bind time.</p>
-      <pre>[net operating income of $1,429,600](bd:t12-summary:p1.c3:f10b)</pre>
+      <pre>[24.6% of businesses used AI](bd:census-survey-data:response-estimates!E16:8a6f)</pre>
     </li>
     <li>
       <h3>Bind checks everything, render ships one file</h3>
@@ -332,20 +329,18 @@ footer svg{vertical-align:-3px;margin-right:.3rem}
 <section class="narrow">
   <div class="catch">
     <div class="left">
-      <span class="badge">Caught in the field</span>
-      <h3>The memo said 7.7%. The model said 7.6%.</h3>
-      <p>On a real financing memorandum, the marketing page advertised a 7.7%
-      year-one debt yield. The underwriting model's cell held 0.0765, which
-      rounds to 7.6%. Backcite's optional number check reads through commas,
-      currency, percentages and rounding, and it names exactly what it could
-      not find. This is the kind of thing that takes an analyst an afternoon
-      to catch, when it gets caught at all.</p>
+      <span class="badge">A narrow catch</span>
+      <h3>The draft said 39.0%. The cell said 38.7%.</h3>
+      <p>How many of the largest US firms use AI? In the Census data, firms with
+      250 or more employees are at 38.7%. The 39.0% belongs to the next size
+      down. Both look right, and they are 0.3 points apart. Backcite's optional
+      number check compares each figure with its own cited cell, and names the
+      one that is not there.</p>
     </div>
     <div class="right">
-      <div><span class="cm"># the claim cites the marketing page and the model cell</span></div>
-      <div>Figures <span class="grn">pass</span>: the figure appears in this source.</div>
-      <div>Figures <span class="red">fail</span>: not found in this source: <span class="red">7.7%</span>.</div>
-      <div><span class="cm"># the cell holds 0.0765, which rounds to 7.6%</span></div>
+      <div><span class="cm"># the claim cites the cell for 250+ employees</span></div>
+      <div>39.0% <span class="red">fail</span>: Not found in this source: <span class="red">39.0%</span>.</div>
+      <div>38.7% <span class="grn">pass</span>: The figure in this claim appears in this source.</div>
     </div>
   </div>
 </section>

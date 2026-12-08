@@ -26,7 +26,7 @@ runner = CliRunner()
 
 pytest_plugins = ["test_fetch"]  # the `serve` fixture and its handler
 
-T12 = Path(__file__).resolve().parents[1] / "demo" / "sources" / "t12-summary.pdf"
+METHODOLOGY = Path(__file__).resolve().parents[1] / "demo" / "sources" / "survey-methodology.pdf"
 
 CANARY = "sk-dry-run-canary-7731"
 """A key value distinctive enough that finding it anywhere in output means it leaked."""
@@ -425,10 +425,10 @@ def test_a_pdf_without_a_key_would_be_read_from_its_text_layer(
     project: Path, monkeypatch: pytest.MonkeyPatch, no_model
 ) -> None:
     monkeypatch.delenv("BACKCITE_VLM_API_KEY", raising=False)
-    result = runner.invoke(cli.app, ["ingest", str(T12), "--dry-run"])
+    result = runner.invoke(cli.app, ["ingest", str(METHODOLOGY), "--dry-run"])
     assert result.exit_code == 0
     assert result.stdout.splitlines()[0] == (
-        f"t12-summary  {T12}  pdf  would extract with pdf-text"
+        f"survey-methodology  {METHODOLOGY}  pdf  would extract with pdf-text"
     )
 
 
@@ -439,7 +439,7 @@ def test_a_pdf_with_a_key_would_go_to_the_vision_model_and_the_key_stays_put(
     one choice that spends — so it is the one the dry run must name. Presence
     is all it reads; the value never reaches the output."""
     monkeypatch.setenv("BACKCITE_VLM_API_KEY", CANARY)
-    result = runner.invoke(cli.app, ["ingest", str(T12), "--dry-run"])
+    result = runner.invoke(cli.app, ["ingest", str(METHODOLOGY), "--dry-run"])
     assert result.exit_code == 0
     assert result.stdout.splitlines()[0].endswith("would extract with vlm")
     assert "model call per page" in result.stdout
@@ -451,7 +451,7 @@ def test_a_pdf_bound_for_the_text_layer_is_not_told_about_model_calls(
     project: Path, monkeypatch: pytest.MonkeyPatch, note: Path
 ) -> None:
     monkeypatch.delenv("BACKCITE_VLM_API_KEY", raising=False)
-    result = runner.invoke(cli.app, ["ingest", str(T12), str(note), "--dry-run"])
+    result = runner.invoke(cli.app, ["ingest", str(METHODOLOGY), str(note), "--dry-run"])
     assert "model call" not in result.stdout
 
 
@@ -459,10 +459,10 @@ def test_the_extractor_the_dry_run_names_for_a_pdf_is_the_one_ingest_records(
     project: Path, monkeypatch: pytest.MonkeyPatch, no_model
 ) -> None:
     monkeypatch.delenv("BACKCITE_VLM_API_KEY", raising=False)
-    predicted = runner.invoke(cli.app, ["ingest", str(T12), "--dry-run"])
-    ingested = runner.invoke(cli.app, ["ingest", str(T12)])
+    predicted = runner.invoke(cli.app, ["ingest", str(METHODOLOGY), "--dry-run"])
+    ingested = runner.invoke(cli.app, ["ingest", str(METHODOLOGY)])
     assert ingested.exit_code == 0
-    assert _recorded(project, "t12-summary") == _extractor(predicted.stdout.splitlines()[0])
+    assert _recorded(project, "survey-methodology") == _extractor(predicted.stdout.splitlines()[0])
 
 
 def test_an_ingested_source_names_its_generations_extractor(
@@ -471,12 +471,12 @@ def test_an_ingested_source_names_its_generations_extractor(
     """Re-ingesting with what made it is a no-op; with anything else it is a new
     generation, and the line says which extractor that one would be."""
     monkeypatch.delenv("BACKCITE_VLM_API_KEY", raising=False)
-    runner.invoke(cli.app, ["ingest", str(T12)])
-    same = runner.invoke(cli.app, ["ingest", str(T12), "--dry-run"]).stdout.splitlines()[0]
+    runner.invoke(cli.app, ["ingest", str(METHODOLOGY)])
+    same = runner.invoke(cli.app, ["ingest", str(METHODOLOGY), "--dry-run"]).stdout.splitlines()[0]
     assert same.endswith("already ingested, extracted with pdf-text")
 
     monkeypatch.setenv("BACKCITE_VLM_API_KEY", CANARY)
-    moved = runner.invoke(cli.app, ["ingest", str(T12), "--dry-run"]).stdout.splitlines()[0]
+    moved = runner.invoke(cli.app, ["ingest", str(METHODOLOGY), "--dry-run"]).stdout.splitlines()[0]
     assert moved.endswith("already ingested, extracted with pdf-text, would re-extract with vlm")
 
 
@@ -485,7 +485,7 @@ def test_an_explicit_extractor_is_named_as_given(
 ) -> None:
     monkeypatch.delenv("BACKCITE_VLM_API_KEY", raising=False)
     line = runner.invoke(
-        cli.app, ["ingest", str(T12), "--dry-run", "--extractor", "vlm"]
+        cli.app, ["ingest", str(METHODOLOGY), "--dry-run", "--extractor", "vlm"]
     ).stdout.splitlines()[0]
     assert line.endswith("would extract with vlm")
 

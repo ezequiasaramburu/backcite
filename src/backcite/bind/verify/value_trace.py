@@ -17,7 +17,8 @@ side that expands):
   percent on either side matches a bare decimal on the other. A bare `0.12` does
   *not* expand to `12`: that direction is the ambiguous one.
 * **Multipliers** — `1.42x` ≡ `1.42` (the `x` is a unit, not a scale).
-* **Accounting negatives** — `(1,234)` ≡ `-1234`.
+* **Accounting negatives** — `(1,234)` ≡ `-1234`. A percent in parentheses is as
+  often an aside, `Information (39.7%)`, so it stands for either sign.
 * **Trailing zeros** — `4.10` ≡ `4.1` (values compare as numbers, not strings).
 * **Dates** — `2025-03-31` ≡ `March 31, 2025` ≡ `Mar. 31 2025` ≡
   `31 March 2025` ≡ `3/31/2025`. A slash date whose first field could be either
@@ -218,6 +219,8 @@ def _read_number(match: re.Match[str]) -> _Value | None:
     readings = [_Reading(number=value, quantum=quantum)]
     if match["percent"]:
         readings.append(_Reading(number=value / 100, quantum=quantum / 100))
+        if match["open"] and match["close"]:
+            readings += [_Reading(abs(r.number), r.quantum) for r in readings]
     return _Value(text=match.group(0).strip(), kind="number", readings=tuple(readings))
 
 

@@ -141,7 +141,7 @@ a{color:inherit}
 
 /* ---- masthead ---- */
 .masthead{margin:0 0 3rem;text-align:center}
-.masthead h1{font-size:1.85rem;line-height:1.35;margin:0 0 .55rem;font-weight:600}
+.masthead h1{font-size:1.85rem;line-height:1.35;margin:0 0 .55rem;font-weight:600;text-wrap:balance}
 .subtitle{font-family:var(--serif);font-size:.95rem;color:var(--muted);margin:0}
 
 /* ---- the document ---- */
@@ -359,7 +359,8 @@ a.origin:hover{color:var(--ink);text-decoration-color:var(--ink)}
   background:var(--paper);text-align:left}
 .grid td.num,.sheettable td.num{text-align:right;font-family:var(--mono)}
 .grid td.cited,.sheettable td.cited{background:var(--sel-soft);
-  box-shadow:inset 0 0 0 2px var(--sel);font-weight:600}
+  box-shadow:inset 0 0 0 2px var(--sel);font-weight:600;
+  white-space:normal;overflow-wrap:break-word} /* so a cited sentence can be read */
 /* both sheet views scroll under their own headers — the card's window since
    it flexes with the card, the overlay's since it always did */
 .grid thead th,.sheettable thead th{position:sticky;top:0;z-index:2}

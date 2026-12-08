@@ -1,80 +1,87 @@
-# Bridgeview Commons — Investment Committee Memo
+# How much does US business really use AI?
 
-Prepared 2026-03-31. Bridgeview Commons is a fictional property. The figures come
-from its income summary, the buyer's pricing model and one public web page on
-its location.
+*A brief from US Census Bureau and Federal Reserve data, December 2026*
 
-## Recommendation
+Three numbers about AI at work circulate in the same conversations. All three are
+real, and they differ by a factor of four. This brief shows where each one comes
+from, what the newest data says, and which figure to quote.
 
-Proceed to full diligence. The asset supports the sponsor's basis, but the
-underwritten year-one NOI sits above trailing performance and the pending tax
-appeal is unreserved.
+## The short answer
 
-## The asset
+**About one business in four.** In the Census Bureau's latest survey round, [24.6%
+of businesses had used AI in the last two
+weeks](bd:census-survey-data:response-estimates!E16:8a6f).
 
-Bridgeview Commons is [128 units across four three-story garden buildings, built
-in 1998 and substantially renovated between 2019 and
-2021](bd:t12-summary:p1.c1:c2e8). Unit mix runs from one-bedroom through
-three-bedroom, and the property has no rent-restricted units.
+That does not mean three in four avoid it. [61.5% said
+no](bd:census-survey-data:response-estimates!E17:e3fc), and [14.0% did not
+know](bd:census-survey-data:response-estimates!E18:95f6).
 
-## Market
+## Why the headlines disagree
 
-The property sits in Franklin County, Ohio — [the most populous county in the
-state, 1,323,807 residents at the 2020 census, with Columbus as its county
-seat](bd:franklin-county:p1.c11:0d4d) — which is also the county whose board of
-revision is hearing the tax appeal described under Risks. [Among occupied
-housing units in the county, 48.7% are renter-occupied and the rental vacancy
-rate is 7.9%](bd:franklin-county:p1.c24:5678). Neither figure comes from the
-sponsor's file: a renter base that deep is what the rent-growth assumption
-rests on, and the property's own occupancy should be read against the county's
-vacancy rather than against the sponsor's forecast.
+A Federal Reserve note put three surveys from late 2025 side by side:
 
-## Trailing performance
+| Use AI | What is counted |
+|---:|---|
+| [18%](bd:fed-note:p1.c38:e212) | Of all firms, those that use AI |
+| [41%](bd:fed-note:p1.c40:19ad) | Of all workers, those who use generative AI for work |
+| [78%](bd:fed-note:p1.c32:e66e) | Of the labor force, those at a firm that has adopted AI |
 
-[Effective gross income of $2,684,400](bd:t12-summary:p1.c2:7f11;bd:underwriting-model:rent-roll!B11:4b79)
-is the one figure the T12 summary and the sponsor's model agree on without
-adjustment. Against that, [total operating expenses were $1,254,800, an expense
-ratio of 46.7%](bd:t12-summary:p1.c3:f10b), leaving [net operating income of
-$1,429,600](bd:t12-summary:p1.c3:f10b).
+The gap is mostly about size. [Firms with 250 or more employees are 0.9% of firms
+and 56.2% of employment](bd:fed-note:p1.c57:84e0), so counting firms and counting
+workers give very different answers.
 
-Occupancy is not the problem here. The summary states that
-["Physical occupancy was 96.4% in the most recent month and has not fallen below
-92.0% in any month of the period."](bd:t12-summary:p1.c2:7f11) The gap between
-that and [economic occupancy of 90.3%](bd:t12-summary:p1.c2:7f11) is concessions,
-bad debt and vacancy loss — and [concessions of $84,700 were concentrated in the
-third quarter of 2025](bd:t12-summary:p2.c2:9061), which management has since
-addressed by staggering renewal terms.
+## Bigger firms use it more
 
-[Average in-place rent was $1,658 per month against asking rents of $1,742 on the
-twelve most recent leases](bd:t12-summary:p2.c4:a454), a spread that supports the
-sponsor's rent-growth assumption without requiring the submarket to move.
+In the latest round, from the Census data by firm size:
 
-## The sponsor's underwriting
+| Employees | Used AI |
+|---|---:|
+| 1 to 4 | [23.2%](bd:census-firm-size:response-estimates!F16:60af) |
+| 10 to 19 | [25.5%](bd:census-firm-size:response-estimates!F214:1209) |
+| 50 to 99 | [31.9%](bd:census-firm-size:response-estimates!F412:891c) |
+| 250 or more | [38.7%](bd:census-firm-size:response-estimates!F610:d9c8) |
 
-The model carries [a purchase price of $24.85
-million](bd:underwriting-model:assumptions!B10:964a) and [an underwritten
-year-one NOI of $1,487,400](bd:underwriting-model:assumptions!B14:f006) — 4.0%
-above trailing, which is the assumption the committee should test first. At the
-proposed loan amount that produces a [year-one DSCR of
-1.34x](bd:underwriting-model:assumptions!B15:a9e7), comfortably inside covenant
-but well below the [1.47x the property produced on its existing agency
-loan](bd:t12-summary:p1.c5:8ec4).
+The kind of work matters as well. In May, [the Information sector was at 39.7% and
+Finance and Insurance at 33.9%](bd:census-ai-story:p1.c26:324c), while [Retail
+Trade was at around 14%](bd:census-ai-story:p1.c26:324c).
 
-## Risks
+## It is growing
 
-[Real estate taxes of $412,300 are 32.9% of total operating
-expenses](bd:t12-summary:p1.c4:410d), and the 2025 reassessment that produced
-them is under appeal with no relief assumed and no reserve established. An
-adverse outcome is already in the run rate; a favourable one is upside nobody has
-underwritten.
+| Survey round | Used AI |
+|---|---:|
+| November 2025 | [17.3%](bd:census-survey-data:response-estimates!AE16:e28f) |
+| May 2026 | [19.8%](bd:census-survey-data:response-estimates!T16:e837;bd:census-ai-story:p1.c26:324c) |
+| November 2026 | [24.6%](bd:census-survey-data:response-estimates!E16:8a6f) |
 
-Capital is the second exposure. [Deferred maintenance of $410,000 was identified
-in the March 2026 property condition assessment, of which $148,000 is
-immediate](bd:t12-summary:p3.c6:ad2f), and none of it is escrowed. The model's
-[replacement reserve of $250 per unit per year](bd:t12-summary:p4.c1:1a2b) does
-not reach it.
+And [28.3% expect to use it within the next six
+months](bd:census-survey-data:response-estimates!E98:6fc3). You may also read that
+[half of all businesses will use AI by 2028](bd:survey-methodology:p12.c1:1a2b).
 
-## Ask
+Older figures need care. In 2023, [only 3.8% of businesses reported using AI to
+produce goods and services](bd:census-2023-story:p1.c19:a80d), but that was a
+narrower question. In November 2025 the wording moved [from "in producing goods or
+services" to "in any business function"](bd:census-ai-story:p1.c21:b5eb).
 
-Approval to spend $45,000 on third-party reports and to extend the PSA
-contingency by fourteen days.
+## Is it replacing people?
+
+Rarely, so far. Asked how AI changed their headcount, [2.3% of businesses said it
+went down](bd:census-survey-data:response-estimates!E23:743f) and [6.3% said it
+went up](bd:census-survey-data:response-estimates!E22:ac87).
+
+## How far to trust this
+
+- The survey is large: [about 1.2 million businesses are sampled every year](bd:survey-methodology:p2.c1:51a2).
+- It is [voluntary](bd:survey-methodology:p3.c4:1711), so the answers come from those who chose to reply.
+- There is a hole in the series: [no data was collected for October 6 to November 16, 2025](bd:survey-methodology:p3.c1:ca15), because of the government shutdown.
+- The survey now says ["Super Intelligence", "formerly referred to as Artificial Intelligence"](bd:census-faq:p1.c26:b7b1). The definition is one click away.
+
+## Which number to quote
+
+For businesses, use 24.6%. For workers, use 41%, and say that it is from 2025. Use
+78% only with the words "of the labor force", because it does not count firms.
+
+## Read more
+
+- [The Census survey and its latest data](https://www.census.gov/programs-surveys/btos.html)
+- [The Microstructure of AI Diffusion, a 2026 Census working paper](https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html)
+- [Measuring AI adoption among firms: how you ask matters, St. Louis Fed](https://www.stlouisfed.org/on-the-economy/2026/jun/measuring-ai-adoption-firms-how-you-ask-matters)

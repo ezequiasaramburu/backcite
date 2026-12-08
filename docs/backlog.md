@@ -11,6 +11,9 @@ commit. One that turns out bigger than its size gets split here.
 A release moves the version in `pyproject.toml` and `.claude-plugin/plugin.json`
 together, then a GitHub release tagged `v<version>` ships it to PyPI.
 
+Some items name a walkthrough and a Franklin County source. Both were removed
+with the old demo; check those steps against `demo/` or a fixture instead.
+
 ## No silent failures
 
 ### 1. `bind` under a different session than the draft's last bind says nothing, and every citation turns `not_shown`

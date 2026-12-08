@@ -197,14 +197,17 @@ def _quote_block(lines: Sequence[str], index: int, out: list[str]) -> int:
 
 def _list_block(lines: Sequence[str], index: int, out: list[str]) -> int:
     """Consume one list, including indented continuation lines and sublists."""
-    ordered = _ORDERED_RE.fullmatch(lines[index]) is not None
+    first = _ORDERED_RE.fullmatch(lines[index])
+    ordered = first is not None
+    # relative to the first item: an extracted list may start indented
+    base = len((first or _BULLET_RE.fullmatch(lines[index]))["indent"])
     items: list[list[str]] = []
     loose = False
     pending_blank = False
     while index < len(lines):
         line = lines[index]
         item = _ORDERED_RE.fullmatch(line) if ordered else _BULLET_RE.fullmatch(line)
-        if item is not None and len(item["indent"]) < 2:
+        if item is not None and len(item["indent"]) < base + 2:
             items.append([item["text"]])
             loose = loose or (pending_blank and len(items) > 1)
             pending_blank = False
