@@ -30,6 +30,7 @@ from typing import TYPE_CHECKING, NoReturn
 import typer
 
 from .kernel.artifact import DEFAULT_SESSION
+from .kernel.claims import bare_token_links
 from .kernel.errors import BackciteError
 from .kernel.model import CitationStatus
 from .registry import DIRECTORY, CitingDraft, Registry, scan_records
@@ -54,6 +55,7 @@ __all__ = [
     "UsageError",
     "as_typed",
     "authored_text",
+    "bare_link_lines",
     "citing_drafts",
     "claim_words",
     "fail",
@@ -347,6 +349,27 @@ def claim_words(text: str) -> str:
     """
     collapsed = " ".join(text.split())
     return collapsed[:CLAIM_WIDTH] if collapsed else "(no claim text)"
+
+
+def bare_link_lines(source: str, doc: Path) -> tuple[list[str], str | None]:
+    """The line items for links missing their `bd:`, and the `next:` line that fixes them.
+
+    Shared by `bind` and `render`. `([], None)` when there are none.
+    """
+    links = bare_token_links(source)
+    if not links:
+        return [], None
+    items = [
+        f"  ! uncited: {link.href} — {claim_words(link.text)} @{link.start}"
+        f" (line {source.count(chr(10), 0, link.start) + 1})"
+        for link in links
+    ]
+    return items, next_line(
+        "uncited",
+        "the link is a token without its `bd:`, so it was read as an ordinary link "
+        f"and nothing checked it. Write the whole token, as in ({links[0].corrected}), "
+        f"then `backcite bind {shlex.quote(str(doc))}`.",
+    )
 
 
 UNMATCHED = "unmatched"

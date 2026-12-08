@@ -49,6 +49,7 @@ from ..cli_context import (
     UsageError,
     as_typed,
     authored_text,
+    bare_link_lines,
     claim_words,
     find_root,
     guard,
@@ -161,6 +162,11 @@ def render(
             if to is Target.HTML
             else None
         )
+
+    bare, fix = bare_link_lines(source, doc)
+    if fix:
+        # stderr: stdout is the path, or the artifact itself under `-o -`
+        typer.echo("\n".join([*bare, fix]), err=True)
 
     if to is Target.HTML:
         text = html.render(source, report, theme=chosen)

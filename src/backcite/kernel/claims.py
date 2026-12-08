@@ -23,12 +23,14 @@ Scope, deliberately small (NOTE: the spec is silent on each of these):
 from __future__ import annotations
 
 import re
+from collections.abc import Iterator
+from dataclasses import dataclass
 
 from .errors import MalformedTokenError, UnsupportedTokenError
 from .model import Citation, CitationStatus, Claim
-from .tokens import is_token_href, parse, split_href
+from .tokens import PREFIX, SEPARATOR, is_token_href, parse, split_href, validate
 
-__all__ = ["parse_claims", "parse_citation"]
+__all__ = ["BareLink", "bare_token_links", "parse_claims", "parse_citation"]
 
 _LINK_TITLE = re.compile(r"""\s+(?:"[^"]*"|'[^']*')$""")
 
@@ -40,7 +42,51 @@ def parse_claims(source: str) -> list[Claim]:
     `source[claim.start:claim.end]` is the construct bind rewrites; `claim.text`
     is the link text alone.
     """
-    claims: list[Claim] = []
+    return [
+        Claim(
+            text=text,
+            start=start,
+            end=end,
+            citations=tuple(parse_citation(piece) for piece in split_href(href)),
+        )
+        for start, end, text, href in _links(source)
+        if is_token_href(href)
+    ]
+
+
+@dataclass(frozen=True, slots=True)
+class BareLink:
+    """A link that was meant as a citation: its href is a token without `bd:`."""
+
+    text: str
+    start: int
+    href: str
+    corrected: str
+
+
+def bare_token_links(source: str) -> list[BareLink]:
+    """Every link that would cite something if its href carried `bd:`.
+
+    Not claims: the grammar reads a link with no `bd:` piece as an ordinary link.
+    Judged by the strict parser, so a URL or a path never matches.
+    """
+    found: list[BareLink] = []
+    for start, _, text, href in _links(source):
+        if is_token_href(href):
+            continue
+        pieces = split_href(href)
+        fixed = [PREFIX + piece if validate(PREFIX + piece) else piece for piece in pieces]
+        if fixed != pieces:
+            found.append(BareLink(text, start, href, SEPARATOR.join(fixed)))
+    return found
+
+
+def _links(source: str) -> Iterator[tuple[int, int, str, str]]:
+    """Every inline link as `(start, end, text, href)`, in document order.
+
+    A citation is stepped over whole; any other link is stepped into, since its
+    text may hold a citation.
+    """
     index = 0
     length = len(source)
     while index < length:
@@ -59,19 +105,8 @@ def parse_claims(source: str) -> list[Claim]:
             index += 1
             continue
         text_start, text_end, href, link_end = link
-        if not is_token_href(href):
-            index += 1
-            continue
-        claims.append(
-            Claim(
-                text=source[text_start:text_end],
-                start=index,
-                end=link_end,
-                citations=tuple(parse_citation(piece) for piece in split_href(href)),
-            )
-        )
-        index = link_end
-    return claims
+        yield index, link_end, source[text_start:text_end], href
+        index = link_end if is_token_href(href) else index + 1
 
 
 def parse_citation(token_text: str) -> Citation:

@@ -71,6 +71,7 @@ Each `!` line names the claim, and the closing `next:` lines name the fix.
   supports the claim, bind again.
 - `drifted`: the source changed. Run `backcite locate memo.md`.
 - `malformed`: fix the link.
+- `uncited`: the link is missing `bd:`. Write the whole token.
 
 A `cleared:` line at exit 0 is a claim written before its source was read.
 Check it against the source again. Exit 1 is a usage or setup error.

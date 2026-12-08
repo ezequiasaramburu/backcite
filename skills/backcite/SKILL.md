@@ -312,7 +312,8 @@ an existing artifact or an earlier draft becomes yours to cite by showing it.
 
 ## Write claims as links
 
-Every factual span is a markdown link whose href is the token, copied exactly:
+Every factual span is a markdown link whose href is the whole token, `bd:`
+included, copied exactly:
 
 ```markdown
 [net operating income of $1,429,600](bd:t12-summary:p1.c3:f10b)
@@ -477,6 +478,9 @@ adjoining chunks`, your words are intact but the chunker merged a short
   and confirm the claim still holds before citing anything.
 - `malformed` — the href is not a token. `show` names the segment that broke and
   the grammar. Fix the syntax.
+- `uncited` — the link is a token missing its `bd:`, so nothing checked it. Write
+  the whole token and bind again. The record has no entry for it; with `--json`
+  these lines are on stderr.
 
 **Never resolve exit 2 by deleting the token.** A claim with its citation removed
 looks supported and is not; an unresolved citation is a visible, honest failure

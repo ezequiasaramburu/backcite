@@ -112,8 +112,8 @@ than reporting an unmatched claim, because it launders a guess into a receipt.
 
 ## 4. Add the tokens
 
-Rewrite each supported claim as a markdown link whose href is the token, copied
-exactly from the search or read output. Leave the author's words alone — you are
+Rewrite each supported claim as a markdown link whose href is the whole token, `bd:`
+included, copied exactly from the search or read output. Leave the author's words alone — you are
 adding attribution, not editing prose.
 
 ```markdown

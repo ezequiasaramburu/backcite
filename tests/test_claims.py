@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from backcite.kernel.claims import parse_citation, parse_claims
+from backcite.kernel.claims import bare_token_links, parse_citation, parse_claims
 from backcite.kernel.model import CitationStatus
 
 TOKEN = "bd:t12-audit:p8.c3:a7f3"
@@ -187,3 +187,23 @@ def test_offsets_cover_the_rewritable_construct() -> None:
     (claim,) = parse_claims(source)
     rewritten = source[: claim.start] + f"[{claim.text}](#cite-1)" + source[claim.end :]
     assert rewritten == "Intro. [claim text](#cite-1) outro."
+
+
+# ---- tokens missing their `bd:` ----------------------------------------------
+
+
+def test_a_token_without_its_prefix_is_found_and_corrected() -> None:
+    source = f"[a claim]({TOKEN}) and [income rose](notes:p1.c1:2d79; model:rent-roll!B10:9e2f)"
+    (link,) = bare_token_links(source)
+    assert (link.text, source[link.start]) == ("income rose", "[")
+    assert link.corrected == "bd:notes:p1.c1:2d79;bd:model:rent-roll!B10:9e2f"
+    assert [c.text for c in parse_claims(source)] == ["a claim"], "still not a claim"
+
+
+def test_ordinary_links_are_never_taken_for_bare_tokens() -> None:
+    source = (
+        "[a](https://example.com/p1.c1) [b](./notes.md) [c](notes) [d](#p1) [e]() "
+        "[f](mailto:a@example.com) [g](localhost:8080) [h](http://host:80:p1:abcd) "
+        "![i](notes:p1.c1:2d79)"
+    )
+    assert bare_token_links(source) == []

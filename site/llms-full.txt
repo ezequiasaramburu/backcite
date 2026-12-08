@@ -308,7 +308,9 @@ error go away, ask the user, and until then treat the claim as uncited;
 not_shown (real anchor you were never shown: read
 it, re-bind), drifted (source changed: `backcite locate <doc.md>` first,
 since a moved paragraph is not a changed one; otherwise re-read, confirm),
-malformed (fix the href). `backcite show <token>` is the first move on every
+malformed (fix the href), uncited (the link is a token missing its `bd:`, so
+nothing checked it: write the whole token; it is not in the record, and with
+--json the line is on stderr). `backcite show <token>` is the first move on every
 other status: it says which half of an unresolved token is wrong and mints a
 not_shown one so the next bind resolves. On a drifted one it prints what you
 cited and what stands at that locator now — after an edit above, a different

@@ -11,8 +11,6 @@ It changes this list more than anything else.
 
 **No silent failures**
 
-- Catch a citation written without its `bd:` prefix. Today it counts as a plain
-  link, and `bind` reports success.
 - Say so when a draft is checked against a different reading session than before.
 - Give `forget` a real preview, so nothing is withdrawn by accident.
 

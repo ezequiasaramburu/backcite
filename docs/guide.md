@@ -264,7 +264,8 @@ $ echo $?
 2
 ```
 
-Exit 2 means a citation did not resolve, the code a `Stop` hook or a CI job
+Exit 2 means a citation did not resolve, or a link is a token missing its `bd:`
+(reported as `uncited`, since nothing could check it). It is the code a `Stop` hook or a CI job
 gates on. The closing `next:` line names the command that fixes each kind of
 failure the report printed.
 

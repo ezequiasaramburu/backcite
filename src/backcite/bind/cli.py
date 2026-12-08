@@ -14,6 +14,10 @@ Exit codes, per SPEC:
   gate on, so it is about *resolution* only: a `fail` verdict never produces it,
   because verification is evidence, not a gate.
 
+A link whose href is a token without its `bd:` exits 2 too. It is not a citation,
+so the record does not carry it, but a run that checked nothing must not pass a
+hook (DESIGN, 2026-12-08).
+
 NOTE: the spec fixes exit 2 as "completed with non-resolved citations". A
 backfill claim bind could not anchor is the same failure without a citation to
 hang it on, so it exits 2 as well — a backfill run that leaves claims
@@ -81,7 +85,7 @@ from __future__ import annotations
 
 import json
 import sys
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -100,6 +104,7 @@ from ..cli_context import (
     UsageError,
     as_typed,
     authored_text,
+    bare_link_lines,
     claim_words,
     guard,
     next_moves,
@@ -182,8 +187,8 @@ def bind(
 
     Exit codes: 0 every citation resolved · 1 no registry, a document that is
     missing or not UTF-8 text, or an unknown `--mode` or `--check` · 2 the run
-    completed and a citation did not resolve, or a backfill claim was left
-    unmatched — the code a hook gates on. A `--check` verdict never changes it.
+    completed and a citation did not resolve, a backfill claim was left
+    unmatched, or a link is a token missing its `bd:` — the code a hook gates on. A `--check` verdict never changes it.
     """
     with guard():
         if mode not in ("frontwalk", "backfill"):
@@ -191,7 +196,7 @@ def bind(
         # Read here only to be refused here: the binder reads the file itself,
         # and a document that cannot be read is a usage error before anything
         # opens, not a decode error the `--check` handler below happens to catch.
-        authored_text(doc)
+        source = authored_text(doc)
         checks = [name.strip() for name in (check or "").split(",") if name.strip()]
         registry = open_registry(doc.resolve().parent, document=doc)
         session_id = resolve_session(session, registry)
@@ -207,14 +212,19 @@ def bind(
             raise UsageError(str(error)) from error
         finally:
             _close(registry)
+    bare, fix = bare_link_lines(source, doc)
     if as_json:
         sys.stdout.write(dumps(report))
+        # The record has no place for these, and they are why this run exits 2.
+        if fix:
+            typer.echo("\n".join([*bare, fix]), err=True)
     else:
         _print_report(
-            report, doc, bound=bound, record=record_target(doc, registry), cleared=cleared
+            report, doc, bound=bound, record=record_target(doc, registry), cleared=cleared,
+            bare=bare, fix=fix,
         )
     unmatched = [claim for claim in report.claims if claim.unmatched]
-    if report.unresolved or unmatched:
+    if report.unresolved or unmatched or bare:
         raise typer.Exit(EXIT_UNRESOLVED)
 
 
@@ -225,6 +235,8 @@ def _print_report(
     bound: bool = False,
     record: Path | None = None,
     cleared: tuple[str, ...] = (),
+    bare: Sequence[str] = (),
+    fix: str | None = None,
 ) -> None:
     """The human-readable report: counts, every line item, then what to do about them.
 
@@ -267,6 +279,8 @@ def _print_report(
         if claim.unmatched:
             present.add(UNMATCHED)
             typer.echo(f"  ! unmatched: {claim_words(claim.text)}")
+    for line in bare:
+        typer.echo(line)
     for line in cleared:
         present.add(CLEARED)
         typer.echo(f"  cleared: {line}")
@@ -277,6 +291,8 @@ def _print_report(
         present, reader=AUTHOR, doc=str(doc), session=report.session_id
     ):
         typer.echo(line)
+    if fix:
+        typer.echo(fix)
     if judged and report.session_id == DEFAULT_SESSION:
         typer.echo(DEFAULT_SESSION_NOTE.format(env=SESSION_ENV))
 
