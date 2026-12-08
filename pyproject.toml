@@ -1,7 +1,7 @@
 [project]
 name = "backcite"
-version = "0.1.1"
-description = "Drop-in provenance for factual claims: one click from any claim to the evidence behind it."
+version = "0.1.2"
+description = "Every claim, one click from its source. Any cited document, in one shareable HTML file."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }

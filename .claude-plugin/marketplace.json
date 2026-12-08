@@ -6,7 +6,7 @@
     {
       "name": "backcite",
       "source": "./",
-      "description": "Drop-in provenance for factual claims: one click from any claim to the evidence behind it."
+      "description": "Every claim, one click from its source. Any cited document, in one shareable HTML file."
     }
   ]
 }
