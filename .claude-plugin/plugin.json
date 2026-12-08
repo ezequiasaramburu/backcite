@@ -1,6 +1,6 @@
 {
   "name": "backcite",
-  "version": "0.17.0",
+  "version": "0.1.0",
   "description": "Drop-in provenance for factual claims: one click from any claim to the evidence behind it.",
   "author": { "name": "Ezequias" },
   "homepage": "https://backcite.dev",

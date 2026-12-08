@@ -350,7 +350,7 @@ really read comes back `not_shown`. The report reads like the agent cited
 things it never read, and the skill's response to `not_shown` is to go read
 them again — budget spent recovering a ledger that was never lost. The
 draft's previous record says which session it was bound under; `render`'s
-refusal now names it (0.16.0), and `bind` itself is the place it matters most.
+refusal now names it, and `bind` itself is the place it matters most.
 
 **Shape.** In `bind/cli.py`, after `resolve_session`, read the existing record
 at `record_path` (or the sidecar fallback) for its `session_id` only — a
@@ -657,7 +657,7 @@ the objection rather than rediscovering it.
   ingest at full fidelity. Needs a client abstraction the vlm module
   currently doesn't have; the documented workaround (ingest locally, the
   registry travels with the folder) covers it meanwhile.
-- **Distribution** — published on PyPI; the repo ships
+- **Distribution** — first PyPI release will be 0.1.0; the repo ships
   `.claude-plugin/plugin.json` and `marketplace.json`, so it installs as a
   Claude Code plugin and self-hosts its marketplace, and the AGENTS.md
   snippet is published in the README and site docs. The community-directory

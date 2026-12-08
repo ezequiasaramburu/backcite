@@ -16,7 +16,7 @@ def __getattr__(name: str) -> str:
 
     Derived rather than written down: a release bumps `pyproject.toml` and
     `.claude-plugin/plugin.json`, and the literal that used to live here was
-    silently left at 0.1.0 from 0.2.0 through 0.5.0. A version that can drift is
+    once silently left behind. A version that can drift is
     worse than one that cannot; `tests/test_version.py` pins all three together.
 
     Lazy (PEP 562) because `importlib.metadata` costs ~30ms to import and scan

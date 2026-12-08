@@ -1,8 +1,8 @@
 """One version, in three places that must agree.
 
 A release bumps `pyproject.toml` and `.claude-plugin/plugin.json`, and the
-package reports `backcite.__version__`. Nothing made them agree, and they did
-not: the package said 0.1.0 while the project shipped 0.2.0 through 0.5.0.
+package reports `backcite.__version__`. Nothing made them agree, and they once
+did not: the package kept an old literal while the project moved on.
 `__version__` now derives from the installed distribution's metadata, which is
 built from `pyproject.toml`, so these tests are what catch the remaining way to
 get it wrong — bumping one file and forgetting the other.

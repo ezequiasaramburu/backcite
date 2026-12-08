@@ -49,7 +49,7 @@ def test_the_vlm_extractor_is_known_by_name() -> None:
 
 
 def test_asking_for_vlm_says_what_a_broken_install_is_missing() -> None:
-    """The vision deps are core since 0.4.0, so this normally resolves. It can
+    """The vision deps are core, so this normally resolves. It can
     still fail on a partial install, and then the error has to name that rather
     than the extractor — the same gap `vlm_gap()` reports at ingest."""
     try:
@@ -619,7 +619,7 @@ def test_vlm_module_imports_resolve() -> None:
 
     This was a static AST check from when the vision deps were the `[vlm]`
     extra and the module could not be imported in a dev env. They moved into
-    core in 0.4.0, so the honest version of the test is the import itself,
+    core, so the honest version of the test is the import itself,
     which also covers what it imports from `snapshots` rather than only from
     `vlm_settings`.
     """

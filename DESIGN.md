@@ -202,7 +202,7 @@ awaiting a decision:
   the drift diff against the first piece: either `moved_to` learns a span form,
   which is an artifact-format question, or the card learns to say so from the
   record alone.
-- Distribution: published to PyPI as `backcite` 0.2.0 (2026-07-28); domain
-  backcite.dev acquired; still open: skill registration, deploying site/
+- Distribution: domain backcite.dev acquired; still open: the first PyPI release
+  (`backcite` 0.1.0), skill registration, deploying site/
 - First external user (design-partner validation layer vs eval substrate vs
   open release feedback)
