@@ -68,7 +68,7 @@ favicon and the sign-off."""
 def _favicon() -> str:
     svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-        '<rect width="64" height="64" rx="13" fill="#FBFAF6"/>'
+        '<rect width="64" height="64" rx="13" fill="#F7F8F7"/>'
         '<g transform="translate(32 32) scale(2) translate(-12 -12)">'
         '<path fill="none" stroke="#282828" stroke-width="2" stroke-linecap="round" '
         f'stroke-linejoin="round" d="{MARK_PATH}"/></g></svg>'
@@ -130,13 +130,13 @@ STYLESHEET = """
 *,*::before,*::after{box-sizing:border-box}
 :root{
   color-scheme:light;
-  --paper:#FFFFFF; --ink:#282828; --muted:#676767; --faint:#A3A19A;
+  --paper:#FFFFFF; --ink:#282828; --muted:#676767; --faint:#9BA09D;
   --hover:rgba(40,40,40,.05); --active:#8BFA5F;
   --underline:rgba(40,40,40,.16);
-  --hairline:#E8E5DD; --hairline-strong:#D6D2C6;
-  --notebook:#FBFAF6; --notebook-line:rgba(40,40,40,.05);
+  --hairline:#E2E5E3; --hairline-strong:#CBD0CD;
+  --notebook:#F7F8F7; --notebook-line:rgba(40,40,40,.05);
   --sel:#1F7244; --sel-soft:#EAF3EE;
-  --excel-line:#E3E2DC; --excel-head:#F4F3EE;
+  --excel-line:#DEE2E0; --excel-head:#F1F3F2;
   --alarm:#A63A2E;
   --serif:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif;
   --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif;
@@ -373,7 +373,7 @@ a.origin:hover{color:var(--ink);text-decoration-color:var(--ink)}
 .grid table,.sheettable{border-collapse:separate;border-spacing:0;
   font-family:var(--sans);font-size:.72rem;line-height:1.6;min-width:100%;
   font-variant-numeric:tabular-nums}
-.grid th,.sheettable th{font-weight:500;color:#6B6B66;background:var(--excel-head);
+.grid th,.sheettable th{font-weight:500;color:#676B69;background:var(--excel-head);
   padding:.1rem .55rem;text-align:center;
   border-bottom:1px solid var(--excel-line);border-right:1px solid var(--excel-line);
   font-size:.66rem}
@@ -433,7 +433,7 @@ th.citedcol{background:var(--sel-soft);color:var(--sel);font-weight:600}
 .bd-mark{flex:0 0 auto}
 
 /* ---- overlays ---- */
-.overlay{position:fixed;inset:0;background:rgba(24,23,20,.85);z-index:90;
+.overlay{position:fixed;inset:0;background:rgba(20,22,21,.85);z-index:90;
   display:none;align-items:center;justify-content:center;padding:1.5rem}
 .overlay.open{display:flex}
 .overlay > img{max-width:100%;max-height:100%;border-radius:2px;cursor:zoom-out;

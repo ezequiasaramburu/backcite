@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Backcite</title>
 <meta name="description" content="Backcite creates shareable, self-contained documents with clickable citations. Shipped as a skill and a CLI, it works with any agent.">
-<link rel="icon" href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Crect width="64" height="64" rx="13" fill="%23FBFAF6"/%3E%3Cg transform="translate(32 32) scale(2) translate(-12 -12)"%3E%3Cpath fill="none" stroke="%23282828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/%3E%3C/g%3E%3C/svg%3E'>
+<link rel="icon" href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Crect width="64" height="64" rx="13" fill="%23F7F8F7"/%3E%3Cg transform="translate(32 32) scale(2) translate(-12 -12)"%3E%3Cpath fill="none" stroke="%23282828" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/%3E%3C/g%3E%3C/svg%3E'>
 <link rel="stylesheet" href="base.css">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
-  --paper:#FFFFFF; --ink:#232323; --muted:#676767; --faint:#A3A19A;
-  --hairline:#E8E5DD; --hairline-strong:#D6D2C6;
-  --notebook:#FBFAF6;
+  --paper:#FFFFFF; --ink:#232323; --muted:#676767; --faint:#9BA09D;
+  --hairline:#E2E5E3; --hairline-strong:#CBD0CD;
+  --notebook:#F7F8F7;
   --sel:#1F7244; --sel-soft:#EAF3EE; --marker:#8BFA5F;
   --alarm:#A63A2E; --alarm-soft:#F7ECEA;
   --col:28rem;
@@ -45,14 +45,14 @@ a:hover{text-decoration-color:var(--ink)}
 .hero .tagline em::after{content:'';position:absolute;left:-1%;right:-1%;bottom:.04em;
   height:.36em;background:var(--marker);z-index:-1}
 .hero .lines{max-width:38rem;margin:0 auto 2rem}
-.hero .lines p{margin:0 0 .8rem;font-size:1.04rem;line-height:1.55;color:#3D3D39}
+.hero .lines p{margin:0 0 .8rem;font-size:1.04rem;line-height:1.55;color:#3A3C3B}
 .ctarow{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;align-items:center}
 .btn{font-family:var(--sans);font-size:.85rem;font-weight:600;text-decoration:none;
   border-radius:3px;padding:.66rem 1.3rem;display:inline-block}
-.btn.solid{background:var(--ink);color:#FBFAF6;border:1.5px solid var(--ink)}
+.btn.solid{background:var(--ink);color:#F7F8F7;border:1.5px solid var(--ink)}
 .btn.solid:hover{background:#000}
 .btn.ghost{border:1.5px solid var(--ink);color:var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:#FBFAF6}
+.btn.ghost:hover{background:var(--ink);color:#F7F8F7}
 .install{margin:1.5rem auto 0;display:inline-block;background:var(--paper);
   border:1px solid var(--hairline-strong);color:var(--ink);
   font-family:var(--mono);font-size:.76rem;border-radius:3px;
@@ -62,7 +62,7 @@ a:hover{text-decoration-color:var(--ink)}
 /* the example */
 section{padding:3.2rem 0 0}
 h2{font-size:1.55rem;font-weight:600;letter-spacing:-.01em;margin:0 0 .6rem}
-.sectionlede{font-size:.98rem;color:#4A4A46;margin:0 0 1.4rem;max-width:38rem}
+.sectionlede{font-size:.98rem;color:#454846;margin:0 0 1.4rem;max-width:38rem}
 .moment{margin:0 auto;text-align:left}
 .moment .frame{background:var(--paper);border:1px solid var(--hairline);
   border-radius:6px;box-shadow:0 2px 6px rgba(40,40,40,.05),0 18px 44px rgba(40,40,40,.08);
@@ -78,7 +78,7 @@ h2{font-size:1.55rem;font-weight:600;letter-spacing:-.01em;margin:0 0 .6rem}
 .claim.active{background:var(--marker)}
 .claim sup{font-family:var(--sans);font-size:.6em;font-weight:600;color:var(--muted)}
 .try{font-family:var(--sans);font-size:.7rem;color:var(--faint);margin-top:1.3rem}
-.moment .evidence{background:#F6F5F0;padding:1.7rem 1.8rem;
+.moment .evidence{background:#F1F3F2;padding:1.7rem 1.8rem;
   font-family:var(--sans);font-size:.78rem}
 .evcard{display:none;background:var(--paper);border:1px solid var(--hairline);
   border-radius:4px;padding:1.05rem 1.2rem;box-shadow:0 1px 3px rgba(40,40,40,.06)}
@@ -93,10 +93,10 @@ h2{font-size:1.55rem;font-weight:600;letter-spacing:-.01em;margin:0 0 .6rem}
   font-size:.85rem;line-height:1.55}
 .minigrid{border-collapse:separate;border-spacing:0;font-family:var(--sans);
   font-size:.68rem;width:100%;font-variant-numeric:tabular-nums;background:var(--paper)}
-.minigrid th{font-weight:500;color:#8A8A84;background:#F4F3EE;padding:.14rem .5rem;
-  border-bottom:1px solid #E3E2DC;border-right:1px solid #E3E2DC;text-align:center}
-.minigrid td{padding:.16rem .5rem;border-bottom:1px solid #E3E2DC;
-  border-right:1px solid #E3E2DC;text-align:right;white-space:nowrap;font-family:var(--mono)}
+.minigrid th{font-weight:500;color:#858986;background:#F1F3F2;padding:.14rem .5rem;
+  border-bottom:1px solid #DEE2E0;border-right:1px solid #DEE2E0;text-align:center}
+.minigrid td{padding:.16rem .5rem;border-bottom:1px solid #DEE2E0;
+  border-right:1px solid #DEE2E0;text-align:right;white-space:nowrap;font-family:var(--mono)}
 .minigrid td.lbl{font-family:var(--sans);text-align:left;white-space:normal}
 .minigrid td.cited{background:var(--sel-soft);box-shadow:inset 0 0 0 2px var(--sel);
   font-weight:600}
@@ -111,7 +111,7 @@ h2{font-size:1.55rem;font-weight:600;letter-spacing:-.01em;margin:0 0 .6rem}
   font-weight:700;background:var(--marker);width:1.6rem;height:1.6rem;
   border-radius:3px;display:flex;align-items:center;justify-content:center}
 .qs h3{font-size:.98rem;font-weight:600;margin:0 0 .5rem}
-.qs p{margin:0 0 .6rem;font-size:.88rem;color:#4A4A46}
+.qs p{margin:0 0 .6rem;font-size:.88rem;color:#454846}
 .qs pre{margin:0}
 .qs .prompt{font-family:var(--sans);font-size:.92rem;background:var(--notebook);
   border:1px solid var(--hairline);border-radius:4px;padding:.8rem 1rem}
@@ -122,7 +122,7 @@ h2{font-size:1.55rem;font-weight:600;letter-spacing:-.01em;margin:0 0 .6rem}
 .card{background:var(--paper);border:1px solid var(--hairline);border-radius:4px;
   box-shadow:0 1px 3px rgba(40,40,40,.04);padding:1.6rem 1.8rem}
 .card h3{font-size:1rem;font-weight:600;margin:0 0 .5rem}
-.card p{margin:0;font-size:.9rem;color:#4A4A46;line-height:1.55}
+.card p{margin:0;font-size:.9rem;color:#454846;line-height:1.55}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
 pre{background:var(--paper);border:1px solid var(--hairline);border-radius:4px;
   font-family:var(--mono);font-size:.74rem;line-height:1.65;padding:.9rem 1.05rem;
@@ -137,7 +137,7 @@ code{font-family:var(--mono);font-size:.85em}
   font-weight:700;background:var(--marker);width:1.65rem;height:1.65rem;
   border-radius:3px;display:flex;align-items:center;justify-content:center}
 .steps h3{font-size:1rem;font-weight:600;margin:0 0 .4rem}
-.steps p{margin:0 0 .8rem;font-size:.9rem;color:#4A4A46}
+.steps p{margin:0 0 .8rem;font-size:.9rem;color:#454846}
 .steps pre{margin:0}
 .catch{background:var(--paper);border:1px solid var(--hairline);border-radius:6px;
   overflow:hidden;display:grid;grid-template-columns:1fr 1fr;
@@ -147,11 +147,11 @@ code{font-family:var(--mono);font-size:.85em}
   font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--alarm);
   background:var(--alarm-soft);border-radius:3px;padding:.25rem .7rem;margin-bottom:.9rem}
 .catch h3{font-size:1.3rem;font-weight:600;margin:0 0 .7rem;letter-spacing:-.01em}
-.catch p{font-size:.92rem;color:#4A4A46;margin:0}
-.catch .right{background:#232323;color:#E8E6DF;font-family:var(--mono);
+.catch p{font-size:.92rem;color:#454846;margin:0}
+.catch .right{background:#232323;color:#E4E7E5;font-family:var(--mono);
   font-size:.74rem;line-height:1.8;padding:2rem 2.2rem;display:flex;
   flex-direction:column;justify-content:center}
-.catch .right .cm{color:#8F8E85}
+.catch .right .cm{color:#8B908D}
 .catch .right .red{color:#E08578}
 .catch .right .grn{color:#8FCBA8}
 

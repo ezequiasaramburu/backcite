@@ -1,4 +1,4 @@
-# The built-in look, written out: white paper on a warm notebook ground,
+# The built-in look, written out: white paper on a light gray ground,
 # IBM Plex throughout, and a highlighter green on the open claim.
 #
 # This file is also the reference sample and the audit — every value here is
@@ -15,18 +15,18 @@ name = "default"
 paper = "#FFFFFF"               # cards, panes, sheet cells — the surfaces
 ink = "#282828"                 # body text
 muted = "#676767"               # secondary text
-faint = "#A3A19A"               # labels, ordinals, small print
+faint = "#9BA09D"               # labels, ordinals, small print
 hover = "rgba(40,40,40,.05)"    # a claim under the pointer
 active = "#8BFA5F"              # the open claim, and the marks in the rail's ground
 underline = "rgba(40,40,40,.16)" # the quiet rule under every claim
-hairline = "#E8E5DD"            # borders
-hairline-strong = "#D6D2C6"     # the divider, the quote rule
-notebook = "#FBFAF6"            # the page ground and the evidence rail
+hairline = "#E2E5E3"            # borders
+hairline-strong = "#CBD0CD"     # the divider, the quote rule
+notebook = "#F7F8F7"            # the page ground and the evidence rail
 notebook-line = "rgba(40,40,40,.05)" # the lines in the rail's ground
 sel = "#1F7244"                 # the cited cell
 sel-soft = "#EAF3EE"            # its wash
-excel-line = "#E3E2DC"          # spreadsheet gridlines
-excel-head = "#F4F3EE"          # spreadsheet header cells
+excel-line = "#DEE2E0"          # spreadsheet gridlines
+excel-head = "#F1F3F2"          # spreadsheet header cells
 alarm = "#A63A2E"               # a citation that did not resolve
 
 # Three roles, not three classifications: body text, UI text, code.
