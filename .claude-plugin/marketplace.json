@@ -1,0 +1,12 @@
+{
+  "name": "backcite",
+  "description": "Citations with receipts for agent-written documents.",
+  "owner": { "name": "Ezequias" },
+  "plugins": [
+    {
+      "name": "backcite",
+      "source": "./",
+      "description": "Drop-in provenance for factual claims: one click from any claim to the evidence behind it."
+    }
+  ]
+}
