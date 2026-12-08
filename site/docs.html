@@ -71,6 +71,21 @@ td code{white-space:nowrap}
   padding:.85rem 1.05rem;font-size:.88rem;margin:0 0 1rem}
 footer{text-align:center;font-family:var(--sans);font-size:.74rem;color:var(--muted);
   padding:0 0 3rem}
+.how{overflow-x:auto;background:var(--paper);border:1px solid var(--hairline);border-radius:6px;
+  padding:.5rem;margin:0 0 1rem}
+.how svg{display:block;width:100%;min-width:600px;font-family:var(--sans)}
+.how text{fill:var(--ink);font-size:14px}
+.how .t{font-size:16px;font-weight:600}
+.how .s{fill:var(--muted)}
+.how .c{font-family:var(--mono);font-weight:600}
+.how .e{fill:var(--alarm)}
+.how .b{fill:var(--paper);stroke:#858986}
+.how .k{stroke:var(--ink);stroke-width:2}
+.how .m{fill:var(--marker);stroke:var(--ink)}
+.how .g{fill:#F1F3F2}
+.how .a{fill:none;stroke:#454846;stroke-width:1.5}
+.how .d{stroke-dasharray:5 4}
+.how .r{stroke:var(--alarm)}
 .jump{list-style:none;padding:0;margin:0 0 1rem;display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
 .jump li{margin:0}
 .jump a{display:block;height:100%;background:var(--paper);border:1px solid var(--hairline);
@@ -128,6 +143,7 @@ footer{text-align:center;font-family:var(--sans);font-size:.74rem;color:var(--mu
   <a href="#agents">Agents</a>
   <div class="sub"><a href="#claude-code">Claude Code</a><a href="#cowork">Claude Cowork</a><a href="#codex">Codex, Cursor, Copilot</a><a href="#standing-context">Standing context</a></div>
   <p>Learn</p>
+  <a href="#how-it-works">How it works</a>
   <a href="#concepts">Concepts</a>
   <div class="sub"><a href="#gate">The gate</a><a href="#tokens">Tokens and receipts</a><a href="#drift">Drift</a></div>
   <a href="#writing">Writing rules</a>
@@ -267,6 +283,48 @@ it shows source text with a citation token over every span, and only shown
 spans are citable. In a sandboxed session run every command as
 `uvx backcite ...` (no install, no PATH edits). Start from
 `uvx backcite --help`; ground truth is https://backcite.dev/llms.txt.</pre>
+</section>
+
+<section id="how-it-works">
+<h2>How it works</h2>
+<p>A passage can be cited only after backcite shows it. That is what lets
+<code>bind</code> catch a citation nobody read.</p>
+<div class="how" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on a small screen">
+<svg viewBox="0 0 704 690" role="img" aria-labelledby="how-t how-d">
+<title id="how-t">How a source becomes a checked citation</title>
+<desc id="how-d">Ingest stores the sources in a registry. Read and search show the text to the writer with tokens, and the ledger records what was shown. The writer cites tokens in the draft. Bind checks the draft against the registry and the ledger and writes a record; a failure goes back to the draft. Render joins the draft and the record into one HTML file.</desc>
+<defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8z" fill="context-stroke"/></marker></defs>
+<rect class="g" x="430" y="20" width="260" height="520" rx="8"/>
+<text class="s" x="446" y="48" text-anchor="start">.backcite/ on your machine</text>
+<rect class="b " x="40" y="60" width="230" height="66" rx="6"/><text class="t" x="56" y="88">Your sources</text><text class="s" x="56" y="109">PDF, spreadsheet, web page…</text>
+<rect class="b " x="450" y="60" width="220" height="102" rx="6"/><text class="t" x="466" y="88">Registry</text><text class="s" x="466" y="109">a snapshot of every source,</text><text class="s" x="466" y="127">with a token for every</text><text class="s" x="466" y="145">passage and cell</text>
+<rect class="b " x="40" y="190" width="230" height="66" rx="6"/><text class="t" x="56" y="218">The writer</text><text class="s" x="56" y="239">you, or your agent</text>
+<rect class="b " x="450" y="226" width="220" height="84" rx="6"/><text class="t" x="466" y="254">Ledger</text><text class="s" x="466" y="275">which passages the</text><text class="s" x="466" y="293">writer was shown</text>
+<rect class="b " x="40" y="316" width="230" height="66" rx="6"/><text class="t" x="56" y="344">Draft: memo.md</text><text class="s" x="56" y="365">[claim](bd:token)</text>
+<rect class="b k" x="40" y="446" width="230" height="66" rx="6"/><text class="t" x="56" y="474">bind</text><text class="s" x="56" y="495">checks every citation</text>
+<rect class="b " x="450" y="437" width="220" height="84" rx="6"/><text class="t" x="466" y="465">Record</text><text class="s" x="466" y="486">each claim, its quote,</text><text class="s" x="466" y="504">hash and status</text>
+<rect class="b m" x="40" y="586" width="230" height="84" rx="6"/><text class="t" x="56" y="614">memo.backcite.html</text><text class="i" x="56" y="635">the document and its</text><text class="i" x="56" y="653">evidence, in one file</text>
+<path class="a " d="M270 84H448" marker-end="url(#tip)"/>
+<text class="c" x="359" y="76" text-anchor="middle">ingest</text>
+<path class="a " d="M450 140H400V212H272" marker-end="url(#tip)"/>
+<text class="c" x="336" y="203" text-anchor="middle">read, search</text>
+<path class="a " d="M400 212V268H448" marker-end="url(#tip)"/>
+<text class="s" x="390" y="262" text-anchor="end">recorded</text>
+<path class="a " d="M155 256V314" marker-end="url(#tip)"/>
+<text class="s" x="168" y="290" text-anchor="start">cites tokens</text>
+<path class="a " d="M155 382V444" marker-end="url(#tip)"/>
+<path class="a d" d="M430 414H230V444" marker-end="url(#tip)"/>
+<text class="s" x="330" y="406" text-anchor="middle">real, and shown?</text>
+<path class="a " d="M270 479H448" marker-end="url(#tip)"/>
+<path class="a r" d="M40 479H16V349H38" marker-end="url(#tip)"/>
+<text class="e" x="24" y="418" text-anchor="start">fix it (exit 2)</text>
+<path class="a " d="M155 512V584" marker-end="url(#tip)"/>
+<text class="c" x="168" y="556" text-anchor="start">render</text>
+<path class="a " d="M560 521V628H272" marker-end="url(#tip)"/>
+</svg>
+</div>
+<p>The finished file needs none of this: it carries its own quotes, page images
+and cells, so it opens anywhere, offline.</p>
 </section>
 
 <section id="concepts">
