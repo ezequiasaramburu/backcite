@@ -1,0 +1,22 @@
+/* Shared by index, docs and privacy: the typefaces and the sheet behind the page.
+   Fonts are self-hosted, so a visit makes no third-party request. */
+@font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400;font-style:italic;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:600;font-display:swap;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Serif';font-weight:400;font-display:swap;src:url(fonts/ibm-plex-serif-latin-400-normal.woff2) format('woff2')}
+:root{
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --serif:'IBM Plex Serif',Georgia,serif; /* quoted evidence only */
+}
+/* Lines of a document, two passages marked as cited, in the margins only: the
+   pattern is clear across the page's own column (--col, half its width). The
+   marks are index.html's --marker, inlined: a data URI cannot read a property. */
+body{position:relative}
+body::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22216%22%3E%3Crect x='20' y='8' width='70' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='100' y='8' width='120' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='230' y='8' width='50' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='290' y='8' width='90' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='20' y='32' width='110' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='140' y='32' width='60' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='210' y='32' width='130' height='8' rx='2' fill='%238BFA5F' fill-opacity='1'/%3E%3Crect x='350' y='32' width='40' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='20' y='56' width='50' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='80' y='56' width='90' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='180' y='56' width='150' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='340' y='56' width='30' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='20' y='80' width='130' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='160' y='80' width='70' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='20' y='128' width='90' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='120' y='128' width='40' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='170' y='128' width='120' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='300' y='128' width='80' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='20' y='152' width='60' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='90' y='152' width='150' height='8' rx='2' fill='%238BFA5F' fill-opacity='1'/%3E%3Crect x='250' y='152' width='60' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='320' y='152' width='70' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='20' y='176' width='100' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3Crect x='130' y='176' width='80' height='8' rx='2' fill='%23282828' fill-opacity='0.055'/%3E%3C/svg%3E") repeat 50% 0;
+  -webkit-mask:linear-gradient(90deg,#000,transparent max(0px,50% - var(--col,36rem)) calc(50% + var(--col,36rem)),#000);
+  mask:linear-gradient(90deg,#000,transparent max(0px,50% - var(--col,36rem)) calc(50% + var(--col,36rem)),#000)}
